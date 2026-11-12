@@ -2,358 +2,358 @@
   {
     "group": "menu",
     "file": "content-scripts/all.js",
-    "find": "Z=ect(X?.reason)",
-    "replace": "Z=!0",
+    "find": "be=Lge(fe?.reason)",
+    "replace": "be=!0",
     "why": "Force the shell's built-in offline/blocked mode: local 'Edit Canvas' panel (wCe->oot offline) renders without a remote rect, and effect chdztu9p rewrites any non-popup page to popup:themes on open."
   },
   {
     "group": "menu",
     "file": "content-scripts/all.js",
-    "find": "children:[o&&(0,jZt.jsx)(c8,{ref:Ft,src:i,isFullscreen:",
-    "replace": "children:[!1&&(0,jZt.jsx)(c8,{ref:Ft,src:i,isFullscreen:",
+    "find": "children:[s&&(0,t1e.jsx)(Hre,{ref:ft,src:c,isFullscreen:",
+    "replace": "children:[!1&&(0,t1e.jsx)(Hre,{ref:ft,src:c,isFullscreen:",
     "why": "Never mount (or prewarm) the remote ext.bettercampus.com/core/hibernate iframe that hosts hub/planner/study/login/upgrade."
   },
   {
     "group": "menu",
     "file": "content-scripts/all.js",
-    "find": "verdict:X,onAcknowledge:()=>",
+    "find": "verdict:fe,onAcknowledge:()=>",
     "replace": "verdict:null,onAcknowledge:()=>",
     "why": "Suppress the 'This page is blocking BetterCampus / pages unreachable' dialog that would otherwise appear from a stored or live verdict."
   },
   {
     "group": "menu",
     "file": "content-scripts/all.js",
-    "find": "At=!0===_.hub_tour_active",
-    "replace": "At=!1",
+    "find": "at=!0===Ae.hub_tour_active",
+    "replace": "at=!1",
     "why": "Hub tour lives in the remote app; a stuck hub_tour_active would permanently dim the local panel via Nze."
   },
   {
     "group": "menu",
     "file": "content-scripts/all.js",
-    "find": "\"string\"==typeof t.data?.page&&(Jt.clear(),tt(t.data.page),it.current=t.data.page)",
-    "replace": "!1&&(Jt.clear(),tt(t.data.page),it.current=t.data.page)",
+    "find": "\"string\"==typeof e.data?.page?(Et.clear(),Se(e.data.page),Re.current=e.data.page)",
+    "replace": "!1?(Et.clear(),Se(e.data.page),Re.current=e.data.page)",
     "why": "Ignore ephemeral page requests on the toggle message (any origin can post it); an ephemeral page O disables the local panel (q=!O&&...)."
   },
   {
     "group": "menu",
     "file": "content-scripts/all.js",
-    "find": "wit=async t=>{const e=rt(\"03zsvda5\");try{await eJt(),window",
-    "replace": "wit=async t=>{const e=rt(\"03zsvda5\");try{return;await eJt(),window",
+    "find": "pue=async e=>{const t=se(\"5sdc12qy\");try{await b1e(),window",
+    "replace": "pue=async e=>{const t=se(\"5sdc12qy\");try{return;await b1e(),window",
     "why": "openEmbeddedAppEphemeral is only used for app:login / app:upgrade (sign-in, sign-up, Zgt paywall, openAuthModal relay); make it a no-op."
   },
   {
     "group": "menu",
     "file": "content-scripts/all.js",
-    "find": "git=async(t,e)=>{const n=rt(\"c3e3neqd\");try{const n=navigator",
-    "replace": "git=async(t,e)=>{const n=rt(\"c3e3neqd\");try{if(\"string\"!=typeof t||!t.startsWith(\"popup:\")){if(\"app:hub\"!==t)return;t=\"popup:themes\"}const n=navigator",
+    "find": "lue=async(e,t)=>{const a=se(\"5gdcnwr7\");try{const a=navigator",
+    "replace": "lue=async(e,t)=>{const a=se(\"5gdcnwr7\");try{if(\"string\"!=typeof e||!e.startsWith(\"popup:\")){if(\"app:hub\"!==e)return;e=\"popup:themes\"}const a=navigator",
     "why": "openEmbeddedAppPage: 'open the hub' becomes 'open local menu on Themes'; every other app:* page (planner, grades, study, notes, locker, course, create, settings/billing) becomes a no-op."
   },
   {
     "group": "menu",
     "file": "background.js",
-    "find": "const t=Qs(\"/welcome\",{setup:\"lms-url\"})",
-    "replace": "return;const t=Qs(\"/welcome\",{setup:\"lms-url\"})",
+    "find": "const t=My(\"/welcome\",{setup:\"lms-url\"})",
+    "replace": "return;const t=My(\"/welcome\",{setup:\"lms-url\"})",
     "why": "Toolbar click on a non-LMS tab opened the remote ext.bettercampus.com/welcome setup page; make it a no-op (LMS auto-detection via ZGe() and the Other tab's custom-domain field cover setup)."
   },
   {
     "group": "promos",
     "file": "background.js",
-    "find": "function Hs(e=Promise.resolve()){const t=y(\"8cntnbxg\");try{",
-    "replace": "function Hs(e=Promise.resolve()){const t=y(\"8cntnbxg\");try{return;",
+    "find": "function Ey(e=Promise.resolve()){const t=g(\"8cntnbxg\");try{",
+    "replace": "function Ey(e=Promise.resolve()){const t=g(\"8cntnbxg\");try{return;",
     "why": "Campaign/interval popup engine: skip init (no campaign fetches, ledger flushes, CAMPAIGN_*/INTERVAL_* listener, tab cleanup hooks)"
   },
   {
     "group": "promos",
     "file": "background.js",
-    "find": "await wf(),\"install\"===e?.reason){",
-    "replace": "await wf(),!1){",
+    "find": "await px(),\"install\"===e?.reason){",
+    "replace": "await px(),!1){",
     "why": "Install: no welcome tab, Canvas tab reload, referral-code capture, install analytics, or fresh_install_tour_pending; migrations above still run"
   },
   {
     "group": "promos",
     "file": "background.js",
-    "find": "if(\"update\"===e?.reason&&a===Xi[0]){",
-    "replace": "if(!1){",
-    "why": "Update: don't set should_show_spotlight (what's-new tour) or flip auth_state"
-  },
-  {
-    "group": "promos",
-    "file": "background.js",
-    "find": "const e=y(\"sxv1x1av\");try{if(\"function\"!=typeof c.runtime",
-    "replace": "const e=y(\"sxv1x1av\");try{return;if(\"function\"!=typeof c.runtime",
+    "find": "const e=g(\"sxv1x1av\");try{if(\"function\"!=typeof p.runtime",
+    "replace": "const e=g(\"sxv1x1av\");try{return;if(\"function\"!=typeof p.runtime",
     "why": "No uninstall URL (bettercampus.com/goodbye?aid=...); Qd runs on startup and install"
   },
   {
     "group": "promos",
     "file": "content-scripts/all.js",
-    "find": "async function fc(t){const n=rt(\"2vox8qoq\");try{dc();try{return st(n,Zi.parse",
-    "replace": "async function fc(t){const n=rt(\"2vox8qoq\");try{return{status:\"merge\"===t?.command?\"ok\":\"empty\"};dc();try{return st(n,Zi.parse",
+    "find": "async function bi(e){const a=se(\"yeudorro\");try{mi();try{return ie(a,ei.parse",
+    "replace": "async function bi(e){const a=se(\"yeudorro\");try{return{status:\"merge\"===e?.command?\"ok\":\"empty\"};mi();try{return ie(a,ei.parse",
     "why": "Content campaign client: answer locally (merge ok, else empty) without messaging background or registering CAMPAIGN_DOCUMENT listener"
   },
   {
     "group": "promos",
     "file": "content-scripts/all.js",
-    "find": "async function mc(t){const n=rt(\"2s7gj845\");try{dc();const r={type",
-    "replace": "async function mc(t){const n=rt(\"2s7gj845\");try{return{status:\"ok\",occurrence:null};dc();const r={type",
+    "find": "async function wi(e){const a=se(\"4fq99610\");try{mi();const n={type",
+    "replace": "async function wi(e){const a=se(\"4fq99610\");try{return{status:\"ok\",occurrence:null};mi();const n={type",
     "why": "Interval (every-N-menu-opens) popups: no occurrence ever due"
   },
   {
     "group": "promos",
     "file": "content-scripts/all.js",
-    "find": "che=async()=>{const t=rt(\"om8dc3pc\");try{const t=await $m([\"should_show_spotlight\"",
-    "replace": "che=async()=>{const t=rt(\"om8dc3pc\");try{return;const t=await $m([\"should_show_spotlight\"",
-    "why": "Product tour / spotlight mount + hub handoff (opens app:hub); also stops '[BetterCampus Tour] evaluation' console spam"
+    "find": "djt=async({afterAuth:e=!1})=>{const t=se(\"uwrvdvoh\");try{await ljt();const t=await bm([\"spotlight_active\"",
+    "replace": "djt=async({afterAuth:e=!1})=>{const t=se(\"uwrvdvoh\");try{return;await ljt();const t=await bm([\"spotlight_active\"",
+    "why": "Product tour (10.0.0: a start prompt on the dashboard, then the LMS leg and a hub handoff that opens app:hub): never evaluate it; also stops '[BetterCampus Tour] evaluation' console spam"
   },
   {
     "group": "promos",
     "file": "content-scripts/all.js",
-    "find": "zit=t=>{const e=rt(\"1qc7jm1g\");try{const e=t?.highlight",
-    "replace": "zit=t=>{const e=rt(\"1qc7jm1g\");try{return;const e=t?.highlight",
+    "find": "jue=e=>{const t=se(\"1qc7jm1g\");try{const t=e?.highlight",
+    "replace": "jue=e=>{const t=se(\"1qc7jm1g\");try{return;const t=e?.highlight",
     "why": "Single choke point for opening app:upgrade (upgrade modal); all Upgrade buttons, tbt/Kgt gates, bridge UpgradeModal become no-ops"
   },
   {
     "group": "promos",
     "file": "content-scripts/all.js",
-    "find": "async function Rit(t,e){const n=rt(\"n34fby7i\");try{if(e?.source",
-    "replace": "async function Rit(t,e){const n=rt(\"n34fby7i\");try{return;if(e?.source",
+    "find": "async function Jue(e,t){const a=se(\"y8r5m6zm\");try{if(t?.source",
+    "replace": "async function Jue(e,t){const a=se(\"y8r5m6zm\");try{return;if(t?.source",
     "why": "Auth/upgrade modal opener (signup/login/upgrade, incl. iframe openAuthModal relay): no-op. OVERLAP with login investigator"
   },
   {
     "group": "promos",
     "file": "content-scripts/all.js",
-    "find": "tmt=async(t,e)=>{const n=rt(\"gnueesus\");try{if(\"accountRequired\"===t)",
-    "replace": "tmt=async(t,e)=>{const n=rt(\"gnueesus\");try{return;if(\"accountRequired\"===t)",
+    "find": "tke=async(e,t)=>{const a=se(\"gnueesus\");try{if(\"accountRequired\"===e)",
+    "replace": "tke=async(e,t)=>{const a=se(\"gnueesus\");try{return;if(\"accountRequired\"===e)",
     "why": "Account-required / upgrade prompt for restricted features (accountRequired, accountRequiredUpgraded): never shown."
   },
   {
     "group": "promos",
     "file": "content-scripts/all.js",
-    "find": "const t=rt(\"68nalgy8\");try{Fpe()}catch(e){throw at(t),e}finally{ot(t)}}unload",
-    "replace": "const t=rt(\"68nalgy8\");try{}catch(e){throw at(t),e}finally{ot(t)}}unload",
+    "find": "const e=se(\"68nalgy8\");try{mSt()}catch(t){throw oe(e),t}finally{ce(e)}}unload",
+    "replace": "const e=se(\"68nalgy8\");try{}catch(t){throw oe(e),t}finally{ce(e)}}unload",
     "why": "feedbackPrompt feature (nue.load): no feedback/rate-us card in dashboard (also kills CWS/Edge review link + OPEN_STRIPE sender)"
   },
   {
     "group": "promos",
     "file": "content-scripts/all.js",
-    "find": "vpe=({sidebarCollapsed:t})=>{const e=rt(\"kdisf67m\");try{",
-    "replace": "vpe=({sidebarCollapsed:t})=>{const e=rt(\"kdisf67m\");try{return null;",
+    "find": "ZCt=({sidebarCollapsed:e})=>{const t=se(\"kdisf67m\");try{",
+    "replace": "ZCt=({sidebarCollapsed:e})=>{const t=se(\"kdisf67m\");try{return null;",
     "why": "Sidebar footer: Join free / 7 days free / Upgrade / Refer a friend / Pro trial CTA + trial countdown + 'Buggy?' button. OVERLAP with login/sidebar investigators"
   },
   {
     "group": "promos",
     "file": "content-scripts/all.js",
-    "find": "0===ht&&(0,$At.jsxs)(\"button\",{type:\"button\",onClick:()=>{const t=rt(\"lh89dvng\");try{return zit({highlight:\"theme_remixes\"})",
-    "replace": "!1&&(0,$At.jsxs)(\"button\",{type:\"button\",onClick:()=>{const t=rt(\"lh89dvng\");try{return zit({highlight:\"theme_remixes\"})",
+    "find": "0===ue&&(0,DRe.jsxs)(\"button\",{type:\"button\",onClick:()=>{const e=se(\"lh89dvng\");try{return jue({highlight:\"theme_remixes\"})",
+    "replace": "!1&&(0,DRe.jsxs)(\"button\",{type:\"button\",onClick:()=>{const e=se(\"lh89dvng\");try{return jue({highlight:\"theme_remixes\"})",
     "why": "Theme editor: hide 'Upgrade' button when 0 remix slots"
   },
   {
     "group": "promos",
     "file": "content-scripts/all.js",
-    "find": "0===pt?(0,$At.jsxs)(\"button\",{type:\"button\",onClick:()=>{const t=rt(\"mzsfetwm\");try{return zit({highlight:\"theme_creations\"})",
-    "replace": "!1?(0,$At.jsxs)(\"button\",{type:\"button\",onClick:()=>{const t=rt(\"mzsfetwm\");try{return zit({highlight:\"theme_creations\"})",
+    "find": "0===ye?(0,DRe.jsxs)(\"button\",{type:\"button\",onClick:()=>{const e=se(\"mzsfetwm\");try{return jue({highlight:\"theme_creations\"})",
+    "replace": "!1?(0,DRe.jsxs)(\"button\",{type:\"button\",onClick:()=>{const e=se(\"mzsfetwm\");try{return jue({highlight:\"theme_creations\"})",
     "why": "Theme editor: hide 'Upgrade for more' when 0 creation slots (falls through to normal branch)"
   },
   {
     "group": "promos",
     "file": "content-scripts/all.js",
-    "find": "0===wt&&(0,hZt.jsxs)(\"button\",{className:\"flex items-center gap-1 cursor-pointer\",onClick:()=>{const t=rt(\"wwo2jnis\")",
-    "replace": "!1&&(0,hZt.jsxs)(\"button\",{className:\"flex items-center gap-1 cursor-pointer\",onClick:()=>{const t=rt(\"wwo2jnis\")",
+    "find": "0===Ce&&(0,k0e.jsxs)(\"button\",{className:\"flex items-center gap-1 cursor-pointer\",onClick:()=>{const e=se(\"wwo2jnis\")",
+    "replace": "!1&&(0,k0e.jsxs)(\"button\",{className:\"flex items-center gap-1 cursor-pointer\",onClick:()=>{const e=se(\"wwo2jnis\")",
     "why": "Theme menu: hide 'Upgrade' link when 0 free swaps left"
   },
   {
     "group": "promos",
     "file": "content-scripts/all.js",
-    "find": ".presentation.finish()).catch(()=>{ot(rt(\"4luza9cj\"))})}catch(n){throw at(e),n}finally{ot(e)}},children:(0,uJt.jsx)(fJt,{...t})",
-    "replace": ".presentation.finish()).catch(()=>{ot(rt(\"4luza9cj\"))})}catch(n){throw at(e),n}finally{ot(e)}},children:null",
+    "find": ".presentation.finish()).catch(()=>{ce(se(\"e748kmh6\"))})}catch(a){throw oe(t),a}finally{ce(t)}},children:(0,N1e.jsx)(I1e,{...e})",
+    "replace": ".presentation.finish()).catch(()=>{ce(se(\"e748kmh6\"))})}catch(a){throw oe(t),a}finally{ce(t)}},children:null",
     "why": "Campaign popup card ('Make Canvas yours.'): render nothing. Campaigns never start (the background engine is skipped), and with the card unreferenced the minifier drops it and its 842 KB inline image."
   },
   {
     "group": "page",
     "file": "content-scripts/all.js",
-    "find": "courseResolver:{matches:_oe,feature:new Sme},fileAnnotationPopup:{matches:_oe,feature:new zpe},dashboardNotes:",
-    "replace": "courseResolver:{matches:_oe,feature:new Sme},dashboardNotes:",
+    "find": "courseResolver:{matches:fyt,feature:new aCt},fileAnnotationPopup:{matches:fyt,feature:new oSt},dashboardNotes:",
+    "replace": "courseResolver:{matches:fyt,feature:new aCt},dashboardNotes:",
     "why": "Canvas registry: drop 'File Annotations Enabled' nag toast (fileAnnotationPopup/Dde)."
   },
   {
     "group": "page",
     "file": "content-scripts/all.js",
-    "find": "subpageCta:{matches:tse,feature:new _fe},assignmentDetailsButton:",
+    "find": "subpageCta:{matches:wyt,feature:new SAt},assignmentDetailsButton:",
     "replace": "assignmentDetailsButton:",
     "why": "Canvas registry: drop subpageCta (AI 'Save/View Syllabus' breadcrumb CTA + 'Edit course details' -> app:course cloud page)."
   },
   {
     "group": "page",
     "file": "content-scripts/all.js",
-    "find": "calendarSyncButton:{matches:/courses\\/\\d+\\/assignments$/,feature:new Ame},customAssignmentsSection:",
+    "find": "calendarSyncButton:{matches:/courses\\/\\d+\\/assignments$/,feature:new _At},customAssignmentsSection:",
     "replace": "customAssignmentsSection:",
     "why": "Canvas registry: drop Pro calendar 'Sync' button (crown) on /courses/:id/assignments."
   },
   {
     "group": "page",
     "file": "content-scripts/all.js",
-    "find": "\"card_create_button\"]),u=d&&await DPt();let h=",
-    "replace": "\"card_create_button\"]),u=!1;let h=",
+    "find": "\"card_create_button\"]),p=d&&await WYe();let h=",
+    "replace": "\"card_create_button\"]),p=!1;let h=",
     "why": "cardCustomizations: never add the '+' Create button on dashboard cards (opens app:create cloud page); passing false also removes any existing button."
   },
   {
     "group": "page",
     "file": "content-scripts/all.js",
-    "find": "try{const r=WVt(t,n);return r.length>0?r:VVt(e,n)}",
+    "find": "try{const n=NKe(e,a);return n.length>0?n:zKe(t,a)}",
     "replace": "try{return[]}",
     "why": "Dashboard widgets: j$t returns no variant widgets, so no ext.bettercampus.com /widgets iframes (planner/notes/lecture/study/theme/grades_trend) render; native GPA/notes/doge widgets unaffected."
   },
   {
     "group": "page",
     "file": "content-scripts/all.js",
-    "find": "return null!=o&&\"canvas\"!==o?a.filter(t=>{const e=rt(\"nwb7rooa\");try{return!t.id.startsWith(\"bc-\")}catch(n){throw at(e),n}finally{ot(e)}}):a}",
-    "replace": "return a.filter(t=>{const e=rt(\"nwb7rooa\");try{return!t.id.startsWith(\"bc-\")}catch(n){throw at(e),n}finally{ot(e)}})}",
+    "find": "return null!=s&&\"canvas\"!==s?r.filter(e=>{const t=se(\"nwb7rooa\");try{return!e.id.startsWith(\"bc-\")}catch(a){throw oe(t),a}finally{ce(t)}}):r}",
+    "replace": "return r.filter(e=>{const t=se(\"nwb7rooa\");try{return!e.id.startsWith(\"bc-\")}catch(a){throw oe(t),a}finally{ce(t)}})}",
     "why": "Sidebar page list nce(): always strip bc-assignments/bc-notes/bc-grades/bc-study (cloud Planner/Notes/Grades/Study) on Canvas too, as already done for other LMSes. Covers nav rendering and the popup:sidebar settings list."
   },
   {
     "group": "page",
     "file": "content-scripts/all.js",
-    "find": ",{kind:\"bettercampus\",icon:Bu[\"bc-assignments\"],label:\"Planner\",page:\"planner\"},{kind:\"bettercampus\",icon:Bu[\"bc-grades\"],label:\"Grades\",page:\"grades\"},{kind:\"bettercampus\",icon:Bu[\"bc-notes\"],label:\"Notes\",page:\"notes\"},{kind:\"bettercampus\",icon:Bu[\"bc-study\"],label:\"Study\",page:\"study\"}",
+    "find": ",{kind:\"bettercampus\",icon:Jp[\"bc-assignments\"],label:\"Planner\",page:\"planner\"},{kind:\"bettercampus\",icon:Jp[\"bc-grades\"],label:\"Grades\",page:\"grades\"},{kind:\"bettercampus\",icon:Jp[\"bc-notes\"],label:\"Notes\",page:\"notes\"},{kind:\"bettercampus\",icon:Jp[\"bc-study\"],label:\"Study\",page:\"study\"}",
     "replace": "",
     "why": "Dashboard search bar quick actions (g3t): remove Planner/Grades/Notes/Study cloud shortcuts; keeps 'Open BetterCampus' and 'Customize theme'."
   },
   {
     "group": "page",
     "file": "content-scripts/all.js",
-    "find": "Promise.all([rle(e),ale(e),fle(e),mle(e),ele()])",
-    "replace": "Promise.all([rle(e),[],[],[],ele()])",
+    "find": "Promise.all([Cwt(t),Swt(t),Dwt(t),Pwt(t),jwt()])",
+    "replace": "Promise.all([Cwt(t),[],[],[],jwt()])",
     "why": "In-page reminders: keep local todo due reminders (rle); drop class 'take AI notes' (app:notes), 'make flashcards' (app:study) and 'planner focus' (app:planner) prompt stacks."
   },
   {
     "group": "page",
     "file": "content-scripts/all.js",
-    "find": "if(\"class_start_prompt\"===t.source){Kie(t,r)&&a.push(Zce(t));continue}if(\"study_set_prompt\"===t.source){cce(t,r)&&a.push(Zce(t));continue}if(\"planner_prompt\"===t.source){wce(t,r)&&a.push(Zce(t));continue}",
-    "replace": "if(\"class_start_prompt\"===t.source||\"study_set_prompt\"===t.source||\"planner_prompt\"===t.source)continue;",
+    "find": "if(\"class_start_prompt\"===e.source){ybt(e,n)&&r.push(fwt(e));continue}if(\"study_set_prompt\"===e.source){Nbt(e,n)&&r.push(fwt(e));continue}if(\"planner_prompt\"===e.source){Fbt(e,n)&&r.push(fwt(e));continue}",
+    "replace": "if(\"class_start_prompt\"===e.source||\"study_set_prompt\"===e.source||\"planner_prompt\"===e.source)continue;",
     "why": "Notification list (its unread count): leave out the class 'take AI notes', 'make flashcards' and 'planner focus' prompts the reminder stacks drop above."
   },
   {
     "group": "page",
     "file": "content-scripts/all.js",
-    "find": "r=\"bettercampus\"===e.card_grade_target?\"bettercampus\":\"canvas\"",
-    "replace": "r=\"canvas\"",
+    "find": "n=\"bettercampus\"===t.card_grade_target?\"bettercampus\":\"canvas\"",
+    "replace": "n=\"canvas\"",
     "why": "New-dashboard grade pills: always link to Canvas grades, never app:grades:<id>."
   },
   {
     "group": "page",
     "file": "content-scripts/all.js",
-    "find": "hoverOnly:a.grade_hover,linkTarget:\"bettercampus\"===a.card_grade_target?\"bettercampus\":\"canvas\"})",
-    "replace": "hoverOnly:a.grade_hover,linkTarget:\"canvas\"})",
+    "find": "hoverOnly:r.grade_hover,linkTarget:\"bettercampus\"===r.card_grade_target?\"bettercampus\":\"canvas\"})",
+    "replace": "hoverOnly:r.grade_hover,linkTarget:\"canvas\"})",
     "why": "Canvas card grades: always link to Canvas grades page."
   },
   {
     "group": "page",
     "file": "content-scripts/all.js",
-    "find": "hoverOnly:!1,linkTarget:\"bettercampus\"===o.card_grade_target?\"bettercampus\":\"canvas\"",
+    "find": "hoverOnly:!1,linkTarget:\"bettercampus\"===s.card_grade_target?\"bettercampus\":\"canvas\"",
     "replace": "hoverOnly:!1,linkTarget:\"canvas\"",
     "why": "Brightspace card grades: always native grades link."
   },
   {
     "group": "page",
     "file": "content-scripts/all.js",
-    "find": "hoverOnly:o.grade_hover,linkTarget:\"bettercampus\"===o.card_grade_target?\"bettercampus\":\"canvas\",nativeHref:",
-    "replace": "hoverOnly:o.grade_hover,linkTarget:\"canvas\",nativeHref:",
+    "find": "hoverOnly:s.grade_hover,linkTarget:\"bettercampus\"===s.card_grade_target?\"bettercampus\":\"canvas\",nativeHref:",
+    "replace": "hoverOnly:s.grade_hover,linkTarget:\"canvas\",nativeHref:",
     "why": "Other-LMS card grades: always native grades link."
   },
   {
     "group": "page",
     "file": "content-scripts/all.js",
-    "find": "label:\"Courses settings\",className:\"ml-auto\",onClick:()=>{const t=rt(\"nfyb4fuf\");try{return git(\"app:locker\")",
-    "replace": "label:\"Courses settings\",className:\"ml-auto\",onClick:()=>{const t=rt(\"nfyb4fuf\");try{return git(\"popup:courses\")",
+    "find": "label:\"Courses settings\",className:\"ml-auto\",onClick:()=>{const e=se(\"nfyb4fuf\");try{return lue(\"app:locker\")",
+    "replace": "label:\"Courses settings\",className:\"ml-auto\",onClick:()=>{const e=se(\"nfyb4fuf\");try{return lue(\"popup:courses\")",
     "why": "BetterCampus sidebar 'Courses' section gear: open local Courses settings tab instead of cloud Locker."
   },
   {
     "group": "page",
     "file": "content-scripts/all.js",
-    "find": "hae=()=>{const t=rt(\"61dn7lrl\");try{const{options",
-    "replace": "hae=()=>{const t=rt(\"61dn7lrl\");try{return null;const{options",
+    "find": "zpt=()=>{const e=se(\"61dn7lrl\");try{const{options",
+    "replace": "zpt=()=>{const e=se(\"61dn7lrl\");try{return null;const{options",
     "why": "Todo list: hide the calendar 'Sync' button (login + Pro calendarSync)."
   },
   {
     "group": "page",
     "file": "content-scripts/all.js",
-    "find": "s=!0===t.feature_flags?.streak,",
-    "replace": "s=!1,",
+    "find": "o=!0===e.feature_flags?.streak,",
+    "replace": "o=!1,",
     "why": "Todo list: hide server-flagged cloud Streak block (restores hit /streak API, login/upgrade prompts)."
   },
   {
     "group": "page",
     "file": "content-scripts/all.js",
-    "find": "currentSemesterGPA:r,cumulativeGPA:a,onOpenGrades:Boe,onRefresh:",
-    "replace": "currentSemesterGPA:r,cumulativeGPA:a,onOpenGrades:void 0,onRefresh:",
+    "find": "currentSemesterGPA:a,cumulativeGPA:n,onOpenGrades:Omt,onRefresh:m,refreshing:p,visibility:",
+    "replace": "currentSemesterGPA:a,cumulativeGPA:n,onOpenGrades:void 0,onRefresh:m,refreshing:p,visibility:",
     "why": "GPA Overview widget: title becomes plain text instead of a button opening cloud app:grades."
   },
   {
     "group": "page",
     "file": "content-scripts/all.js",
-    "find": "(0,uJt.jsx)(\"div\",{className:\"text-center\",children:(0,uJt.jsx)(\"button\",{onClick:o,className:\"text-xs text-theme-link hover:text-theme-0 hover:underline transition-colors duration-200 cursor-pointer bg-transparent border-none p-0\",children:\"What if (GPA calc)\"})})",
+    "find": "cumulativeGPA:0,onOpenGrades:Omt})",
+    "replace": "cumulativeGPA:0,onOpenGrades:void 0})",
+    "why": "GPA Overview widget, loading skeleton (new in 10.0.0): title is plain text too, not a button opening cloud app:grades."
+  },
+  {
+    "group": "page",
+    "file": "content-scripts/all.js",
+    "find": "(0,N1e.jsx)(\"div\",{className:\"text-center\",children:(0,N1e.jsx)(\"button\",{onClick:s,className:\"text-xs text-theme-link hover:text-theme-0 hover:underline transition-colors duration-200 cursor-pointer bg-transparent border-none p-0\",children:\"What if (GPA calc)\"})})",
     "replace": "null",
     "why": "Legacy GPA popup: remove 'What if (GPA calc)' link to cloud app:grades?view=what-if."
   },
   {
     "group": "page",
     "file": "content-scripts/all.js",
-    "find": "m=function(t){const e=rt(\"pvjtf0t1\");try{return!0===JK(t)?.icsFeeds}catch(n){throw at(e),n}finally{ot(e)}}(h?.lms_sync_type)&&void 0!==f&&!f",
-    "replace": "m=!1",
-    "why": "Todo list: drop the 'Set up calendar feed' prompt (9.9.1; LMSes synced through calendar feeds, with no feed saved yet). Its button only opened the cloud app's calendar-feeds settings, and while it showed, the list below was dimmed and unclickable."
+    "find": "f=function(e){const t=se(\"pvjtf0t1\");try{return!0===z$(e)?.icsFeeds}catch(a){throw oe(t),a}finally{ce(t)}}(g?.lms_sync_type)?g?.lms_sync_type:null",
+    "replace": "f=null",
+    "why": "Todo list: drop the 'Set up calendar feed' prompt (LMSes synced through calendar feeds, with no feed saved yet). Its button only opened the cloud app's calendar-feeds settings. With no feed LMS the prompt never shows and its feed check (apt) never runs."
   },
   {
     "group": "cleanup",
     "file": "content-scripts/all.js",
-    "find": "rendererKey:\"grades_trend\",featureFlag:\"grades\"}],lVt={",
-    "replace": "rendererKey:\"grades_trend\",featureFlag:\"grades\"}].filter(()=>!1),lVt={",
+    "find": "rendererKey:\"grades_trend\",featureFlag:\"grades\"}],WJe={",
+    "replace": "rendererKey:\"grades_trend\",featureFlag:\"grades\"}].filter(()=>!1),WJe={",
     "why": "Empty the remote widget registry (q_t): planner/notes/lecture/study/theme/grades_trend iframes drop out of the Widgets catalog and the dashboard; native widgets stay."
   },
   {
     "group": "cleanup",
     "file": "content-scripts/all.js",
-    "find": "(0,JPt.jsx)(MNt,{id:\"todo-google-calendar-sync\",",
-    "replace": "!1&&(0,JPt.jsx)(MNt,{id:\"todo-google-calendar-sync\",",
+    "find": "(0,lHe.jsx)(FBe,{id:\"todo-google-calendar-sync\",",
+    "replace": "!1&&(0,lHe.jsx)(FBe,{id:\"todo-google-calendar-sync\",",
     "why": "To-Do settings: hide the Pro Calendar Sync row (login + calendarSync gate)."
   },
   {
     "group": "cleanup",
     "file": "content-scripts/all.js",
-    "find": "(0,JPt.jsx)(MNt,{id:\"todo-streaks\",",
-    "replace": "!1&&(0,JPt.jsx)(MNt,{id:\"todo-streaks\",",
+    "find": "(0,lHe.jsx)(FBe,{id:\"todo-streaks\",",
+    "replace": "!1&&(0,lHe.jsx)(FBe,{id:\"todo-streaks\",",
     "why": "To-Do settings: hide the Streaks toggle (cloud streak sync)."
   },
   {
     "group": "cleanup",
     "file": "content-scripts/all.js",
-    "find": "(0,TUt.jsx)(MNt,{id:\"other-ai-transparency\",",
-    "replace": "!1&&(0,TUt.jsx)(MNt,{id:\"other-ai-transparency\",",
+    "find": "(0,I_e.jsx)(FBe,{id:\"other-ai-transparency\",",
+    "replace": "!1&&(0,I_e.jsx)(FBe,{id:\"other-ai-transparency\",",
     "why": "Other tab: hide the AI Transparency row."
   },
   {
     "group": "cleanup",
     "file": "content-scripts/all.js",
-    "find": "(0,out.jsxs)(\"div\",{className:\"relative overflow-hidden rounded-lg mt-4\",children:[(0,out.jsx)(\"div\",{className:\"grid grid-cols-[repeat(3,minmax(0,1fr))] gap-0.5 auto-rows-[120px] pointer-events-none select-none blur-[2px] opacity-80\"",
-    "replace": "!1&&(0,out.jsxs)(\"div\",{className:\"relative overflow-hidden rounded-lg mt-4\",children:[(0,out.jsx)(\"div\",{className:\"grid grid-cols-[repeat(3,minmax(0,1fr))] gap-0.5 auto-rows-[120px] pointer-events-none select-none blur-[2px] opacity-80\"",
+    "find": "(0,obe.jsxs)(\"div\",{className:\"relative overflow-hidden rounded-lg mt-4\",children:[(0,obe.jsx)(\"div\",{className:\"grid grid-cols-[repeat(3,minmax(0,1fr))] gap-0.5 auto-rows-[120px] pointer-events-none select-none blur-[2px] opacity-80\"",
+    "replace": "!1&&(0,obe.jsxs)(\"div\",{className:\"relative overflow-hidden rounded-lg mt-4\",children:[(0,obe.jsx)(\"div\",{className:\"grid grid-cols-[repeat(3,minmax(0,1fr))] gap-0.5 auto-rows-[120px] pointer-events-none select-none blur-[2px] opacity-80\"",
     "why": "Themes browser: drop the blurred \"Create free account to view more\" block entirely (the gated themes stay hidden, not unblurred)."
   },
   {
     "group": "cleanup",
     "file": "content-scripts/all.js",
-    "find": "function p3(t){const e=rt(\"suu83zwd\");try{const e=!0===t?.force",
-    "replace": "function p3(t){const e=rt(\"suu83zwd\");try{return Promise.resolve(!1);const e=!0===t?.force",
+    "find": "function B5(e){const t=se(\"suu83zwd\");try{const t=!0===e?.force",
+    "replace": "function B5(e){const t=se(\"suu83zwd\");try{return Promise.resolve(!1);const t=!0===e?.force",
     "why": "Cloud settings sync engine (users/sync/pull and push): never runs; callers treat false as \"not synced\"."
   },
   {
     "group": "cleanup",
     "file": "content-scripts/all.js",
-    "find": "async function(t){const e=rt(\"8458wyrd\");try{const{__streak_debug_date",
-    "replace": "async function(t){const e=rt(\"8458wyrd\");try{return;const{__streak_debug_date",
+    "find": "async function(e){const t=se(\"8458wyrd\");try{const{__streak_debug_date",
+    "replace": "async function(e){const t=se(\"8458wyrd\");try{return;const{__streak_debug_date",
     "why": "Streak push to api.bettercampus.com/streak: skip (401 spam without an account)."
   },
   {
     "group": "cleanup",
     "file": "content-scripts/all.js",
-    "find": "(0,GWt.jsxs)(\"div\",{className:\"mt-2 grid grid-cols-2 gap-1 rounded-2xl border p-1\",",
-    "replace": "!1&&(0,GWt.jsxs)(\"div\",{className:\"mt-2 grid grid-cols-2 gap-1 rounded-2xl border p-1\",",
+    "find": "S&&(0,xJe.jsx)(Xye,{\"aria-label\":\"Past GPA entry mode\"",
+    "replace": "!1&&(0,xJe.jsx)(Xye,{\"aria-label\":\"Past GPA entry mode\"",
     "why": "GPA history dialog: hide the Enter Manually / Upload Transcript switcher. Transcript import is a cloud AI upload that needs an account; the dialog opens on manual entry."
   },
   {
@@ -380,316 +380,323 @@
   {
     "group": "cleanup",
     "file": "content-scripts/all.js",
-    "find": "(0,uJt.jsx)(QW,{type:\"button\",variant:\"subtle\",size:\"icon-sm\",\"aria-label\":\"Notification settings\",",
-    "replace": "!1&&(0,uJt.jsx)(QW,{type:\"button\",variant:\"subtle\",size:\"icon-sm\",\"aria-label\":\"Notification settings\",",
+    "find": "(0,N1e.jsx)(yV,{type:\"button\",variant:\"subtle\",size:\"icon-sm\",\"aria-label\":\"Notification settings\",",
+    "replace": "!1&&(0,N1e.jsx)(yV,{type:\"button\",variant:\"subtle\",size:\"icon-sm\",\"aria-label\":\"Notification settings\",",
     "why": "Notification Center (9.9.1): hide the settings gear in its header. It only opened the cloud app's notification settings, which the menu patches make a no-op."
+  },
+  {
+    "group": "cleanup",
+    "file": "content-scripts/all.js",
+    "find": "\"idle\"===c.status&&(0,N1e.jsxs)(\"div\",{className:\"bc-scroll-y min-h-0 flex-1 overflow-y-auto px-6 py-5\",children:[(0,N1e.jsxs)(\"div\",{className:\"flex flex-col items-center text-center\",children:[(0,N1e.jsx)(\"img\",{src:\"data:image/png;base64,",
+    "replace": "\"idle\"===c.status&&(0,N1e.jsxs)(\"div\",{className:\"bc-scroll-y min-h-0 flex-1 overflow-y-auto px-6 py-5\",children:[(0,N1e.jsxs)(\"div\",{className:\"flex flex-col items-center text-center\",children:[!1&&(0,N1e.jsx)(\"img\",{src:\"data:image/png;base64,",
+    "why": "Search dialog (new in 10.0.0), idle screen: drop the decorative illustration above \"Find what you need\" (aria-hidden, 160 KiB inline PNG). Without it and the no-results one, all.js stays under AMO's 5 MiB parse limit."
+  },
+  {
+    "group": "cleanup",
+    "file": "content-scripts/all.js",
+    "find": ":(0,N1e.jsxs)(\"div\",{className:\"flex min-h-full flex-col items-center justify-center px-6 py-8 text-center\",children:[(0,N1e.jsx)(\"img\",{src:\"data:image/png;base64,",
+    "replace": ":(0,N1e.jsxs)(\"div\",{className:\"flex min-h-full flex-col items-center justify-center px-6 py-8 text-center\",children:[!1&&(0,N1e.jsx)(\"img\",{src:\"data:image/png;base64,",
+    "why": "Search dialog, no results: drop the decorative illustration above \"No results found\" (aria-hidden, 147 KiB inline PNG), for the same 5 MiB limit."
   },
   {
     "group": "removals",
     "file": "content-scripts/all.js",
-    "find": "const e=_ve[t.type];",
-    "replace": "const e=[\"music\",\"timer\",\"dino\",\"quote\",\"breathe\"].includes(t.type)?null:_ve[t.type];",
+    "find": "const t=BMt[e.type];",
+    "replace": "const t=[\"music\",\"timer\",\"dino\",\"quote\",\"breathe\"].includes(e.type)?null:BMt[e.type];",
     "why": "Fun widgets: the floating music/timer/dino/quote/breathe widgets never render (including ones saved in bettercanvas_active_widgets). Agenda stays."
   },
   {
     "group": "removals",
     "file": "content-scripts/all.js",
-    "find": ",{id:\"fun\",label:\"Fun\",icon:Cd}]",
+    "find": ",{id:\"fun\",label:\"Fun\",icon:Dd}]",
     "replace": "]",
     "why": "Fun widgets: drop the Fun category (Doge) from the dashboard Widgets catalog."
   },
   {
     "group": "removals",
     "file": "content-scripts/all.js",
-    "find": "(0,TUt.jsx)(MNt,{id:\"other-files\",",
-    "replace": "!1&&(0,TUt.jsx)(MNt,{id:\"other-files\",",
+    "find": "(0,I_e.jsx)(FBe,{id:\"other-files\",",
+    "replace": "!1&&(0,I_e.jsx)(FBe,{id:\"other-files\",",
     "why": "File annotations: hide the Other > Files settings section (Annotations toggle)."
   },
   {
     "group": "removals",
     "file": "content-scripts/viewer.js",
-    "find": "a2().annotations&&V7();let t=0;const n=10;",
+    "find": "C8().annotations&&hae();let t=0;const n=10;",
     "replace": "let t=10;const n=10;",
     "why": "File annotations: never start the PDF annotation layer in the Canvas file viewer (and skip its 2s canvas wait); the drawing setup below is already guarded on the canvas existing."
   },
   {
     "group": "removals",
     "file": "content-scripts/viewer.js",
-    "find": "let a=null;n.annotations&&(!function(){const e=te(\"1xatgiol\");",
-    "replace": "let a=null;!1&&(!function(){const e=te(\"1xatgiol\");",
+    "find": "let a=null;n.annotations&&(Vae(),await document.fonts.load(\"14px Figtree\"",
+    "replace": "let a=null;!1&&(Vae(),await document.fonts.load(\"14px Figtree\"",
     "why": "File annotations: don't mount the annotation tooltips overlay (or load the Figtree font it alone uses) in the Canvas file viewer; with the annotation layer never started it would stay empty."
   },
   {
     "group": "bcx",
     "file": "content-scripts/all.js",
-    "find": "Lvt=({img:t,visualType:n,onUpdate:r,autoShowUpload:a=!1,uploadType:o=\"card\",container:s,onClose:i,imageFilter:c=null,imageFilterIntensity:l=100})=>{const d=rt(\"twbw3oh7\");try{",
-    "replace": "Lvt=({img:t,visualType:n,onUpdate:r,autoShowUpload:a=!1,uploadType:o=\"card\",container:s,onClose:i,imageFilter:c=null,imageFilterIntensity:l=100})=>{const d=rt(\"twbw3oh7\");try{const $bcxCardSave=$bcxImg=>r({img:$bcxImg,visual_type:n&&\"default\"!==n?n:\"sync\",overlay_opacity:65,image_filter:void 0,image_filter_intensity:100});",
+    "find": "LEe=({img:e,visualType:a,onUpdate:n,autoShowUpload:r=!1,uploadType:s=\"card\",container:o,onClose:c,imageFilter:i=null,imageFilterIntensity:l=100})=>{const d=se(\"twbw3oh7\");try{",
+    "replace": "LEe=({img:e,visualType:a,onUpdate:n,autoShowUpload:r=!1,uploadType:s=\"card\",container:o,onClose:c,imageFilter:i=null,imageFilterIntensity:l=100})=>{const d=se(\"twbw3oh7\");try{const $bcxCardSave=$bcxImg=>n({img:$bcxImg,visual_type:a&&\"default\"!==a?a:\"sync\",overlay_opacity:65,image_filter:void 0,image_filter_intensity:100});",
     "why": "Course-card image picker: our editor's save, the same setter call as their free URL path (onUpdate with the card's visual type), defined where its props are in scope for the cropper hook below."
   },
   {
     "group": "bcx",
     "file": "content-scripts/all.js",
-    "find": "(0,Rvt.jsx)(xvt,{isOpen:\"cropping\"===f,onClose:()=>{const t=rt(\"je604jfd\");try{ct(),h||i?.()}catch(e){throw at(t),e}finally{ot(t)}},imageSrc:p,onCropComplete:et,onCropAnimated:lt,mode:R,onError:()=>{const t=rt(\"8cghr87v\");try{r4(\"Failed to load image.\",\"error\"),ct(),h||i?.()}catch(e){throw at(t),e}finally{ot(t)}},container:u,imageType:o,hideFilters:!1,initialFilter:x??c,initialFilterIntensity:j??l})",
-    "replace": "(\"cropping\"===f&&p&&globalThis.__bcx?.({feature:\"cardImageEditing\",imageSrc:p,imageType:o,animated:\"cropAnimated\"===R,container:u,save:$bcxImg=>{$bcxCardSave($bcxImg),ct(),i?.()},cancel:()=>{ct(),h||i?.()}}),null)",
+    "find": "(0,REe.jsx)(mEe,{isOpen:\"cropping\"===u,onClose:()=>{const e=se(\"je604jfd\");try{re(),h||c?.()}catch(t){throw oe(e),t}finally{ce(e)}},imageSrc:m,onCropComplete:te,onCropAnimated:le,mode:O,onError:()=>{const e=se(\"8cghr87v\");try{See(\"Failed to load image.\",\"error\"),re(),h||c?.()}catch(t){throw oe(e),t}finally{ce(e)}},container:p,imageType:s,hideFilters:!1,initialFilter:k??i,initialFilterIntensity:j??l})",
+    "replace": "(\"cropping\"===u&&m&&globalThis.__bcx?.({feature:\"cardImageEditing\",imageSrc:m,imageType:s,animated:\"cropAnimated\"===O,container:p,save:$bcxImg=>{$bcxCardSave($bcxImg),re(),c?.()},cancel:()=>{re(),h||c?.()}}),null)",
     "why": "Course-card image picker: hand cropping to our editor (src/bcx/cardImage.ts) instead of their Pro-gated cropper; save goes through the same setter as their free URL path."
   },
   {
     "group": "bcx",
     "file": "content-scripts/all.js",
-    "find": "X=t=>{const e=rt(\"2hdf1lvb\");try{n({img:t,visual_type:\"image\",is_animated:!1}),d(\"image\"),V8(\"theme_img_text_changed\",async()=>{const t=rt(\"i6s391ym\");try{W8(\"theme_img_text_changed\",{},{sampleRate:.05})}catch(e){throw at(t),e}finally{ot(t)}},2),y(!0)}",
-    "replace": "$bcxThemeSave=$bcxImg=>{n({img:$bcxImg,visual_type:\"image\",is_animated:!1,image_filter:void 0,image_filter_intensity:100}),d(\"image\"),y(!0)},X=t=>{const e=rt(\"2hdf1lvb\");try{n({img:t,visual_type:\"image\",is_animated:!1}),d(\"image\"),V8(\"theme_img_text_changed\",async()=>{const t=rt(\"i6s391ym\");try{W8(\"theme_img_text_changed\",{},{sampleRate:.05})}catch(e){throw at(t),e}finally{ot(t)}},2),y(!0)}",
+    "find": "Q=e=>{const t=se(\"2hdf1lvb\");try{a({img:e,visual_type:\"image\",is_animated:!1}),d(\"image\"),Ese(\"theme_img_text_changed\",async()=>{const e=se(\"i6s391ym\");try{Sse(\"theme_img_text_changed\",{},{sampleRate:.05})}catch(t){throw oe(e),t}finally{ce(e)}},2),y(!0)}",
+    "replace": "$bcxThemeSave=$bcxImg=>{a({img:$bcxImg,visual_type:\"image\",is_animated:!1,image_filter:void 0,image_filter_intensity:100}),d(\"image\"),y(!0)},Q=e=>{const t=se(\"2hdf1lvb\");try{a({img:e,visual_type:\"image\",is_animated:!1}),d(\"image\"),Ese(\"theme_img_text_changed\",async()=>{const e=se(\"i6s391ym\");try{Sse(\"theme_img_text_changed\",{},{sampleRate:.05})}catch(t){throw oe(e),t}finally{ce(e)}},2),y(!0)}",
     "why": "Theme-editor image field: our editor's save, next to (and mirroring) their free URL path X: n + d(\"image\") + y(!0), plus clearing their filter since ours is baked into the image."
   },
   {
     "group": "bcx",
     "file": "content-scripts/all.js",
-    "find": "(0,ljt.jsx)(xvt,{isOpen:u,onClose:Q,imageSrc:f,onCropComplete:U,onCropAnimated:V,mode:N,container:o,initialFilter:t.image_filter,initialFilterIntensity:t.image_filter_intensity,imageType:\"card\"===a?\"card\":\"sidebar\"===a?\"sidebar\":\"background\"})",
-    "replace": "(u&&f&&globalThis.__bcx?.({feature:\"cardImageEditing\",imageSrc:f,imageType:\"card\"===a?\"card\":\"sidebar\"===a?\"sidebar\":\"background\",animated:\"cropAnimated\"===N,container:o,save:$bcxImg=>{$bcxThemeSave($bcxImg),Q()},cancel:Q}),null)",
+    "find": "(0,NIe.jsx)(mEe,{isOpen:p,onClose:G,imageSrc:u,onCropComplete:W,onCropAnimated:H,mode:C,container:s,initialFilter:e.image_filter,initialFilterIntensity:e.image_filter_intensity,imageType:\"card\"===r?\"card\":\"sidebar\"===r?\"sidebar\":\"background\"})",
+    "replace": "(p&&u&&globalThis.__bcx?.({feature:\"cardImageEditing\",imageSrc:u,imageType:\"card\"===r?\"card\":\"sidebar\"===r?\"sidebar\":\"background\",animated:\"cropAnimated\"===C,container:s,save:$bcxImg=>{$bcxThemeSave($bcxImg),G()},cancel:G}),null)",
     "why": "Theme-editor image field (card/sidebar/background): same handoff to our editor; save goes through $bcxThemeSave (their free URL path), cancel through their own close."
   },
   {
     "group": "bcx",
     "file": "content-scripts/all.js",
-    "find": "var cJt=f(At(),1);function lJt(t,e){const n=rt(\"pni8orpm\");try{const n=(0,cJt.useRef",
-    "replace": "var cJt=f(At(),1),$bcxReact=cJt;function lJt(t,e){const n=rt(\"pni8orpm\");try{const n=(0,cJt.useRef",
+    "find": "var C1e=u(Se(),1);function S1e(e,t){const a=se(\"wxp3wwoc\");try{const a=(0,C1e.useRef",
+    "replace": "var C1e=u(Se(),1),$bcxReact=C1e;function S1e(e,t){const a=se(\"wxp3wwoc\");try{const a=(0,C1e.useRef",
     "why": "Name React's module for our hooks that run inside their components (session times), so they don't depend on a minified import name."
   },
   {
     "group": "bcx",
     "file": "content-scripts/all.js",
-    "find": "var dJt=f(yW(),1),uJt=JS(),hJt=\"bettercampus-campaign-root\",",
-    "replace": "var dJt=f(yW(),1),$bcxReactDom=dJt,uJt=JS(),hJt=\"bettercampus-campaign-root\",",
+    "find": "var E1e=u(OU(),1),N1e=fI(),z1e=\"bettercampus-campaign-root\",",
+    "replace": "var E1e=u(OU(),1),$bcxReactDom=E1e,N1e=fI(),z1e=\"bettercampus-campaign-root\",",
     "why": "Name ReactDOM's client module for our agenda day view, which mounts their list component in its own root."
   },
   {
     "group": "bcx",
     "file": "content-scripts/all.js",
-    "find": "t$t=({items:t})=>{const e=rt(\"k56b9bwq\");try{",
-    "replace": "$bcxAgendaList=($bcxEl,$bcxItems)=>{const $bcxRoot=$bcxReactDom.createRoot($bcxEl);return $bcxRoot.render($bcxReact.createElement(t$t,{items:$bcxItems})),$bcxRoot},t$t=({items:t})=>{const e=rt(\"k56b9bwq\");try{",
-    "why": "Agenda: render their item list component into an element of our day view (src/bcx/agenda.ts)."
+    "find": "U3e={plannedAt:null,duration:30,status:\"incomplete\",points:null,is_custom:!1},V3e=({items:e,now:t,isToday:a,dayLabel:n,formatTime:r})=>{",
+    "replace": "U3e={plannedAt:null,duration:30,status:\"incomplete\",points:null,is_custom:!1},$bcxTodoDefaults=U3e,$bcxAgendaList=($bcxEl,$bcxProps)=>{const $bcxRoot=$bcxReactDom.createRoot($bcxEl);return $bcxRoot.render($bcxReact.createElement(V3e,$bcxProps)),$bcxRoot},V3e=({items:e,now:t,isToday:a,dayLabel:n,formatTime:r})=>{",
+    "why": "Agenda: name the default To-Do fields their day view merges under cached to-dos, and render their item list component into an element of our day view (src/bcx/agenda.ts)."
   },
   {
     "group": "bcx",
     "file": "content-scripts/all.js",
-    "find": "var __t={plannedAt:null,duration:30,status:\"incomplete\",points:null,is_custom:!1},$_t=({label:t,children:e})=>{const n=rt(\"bq0u7gdz\");",
-    "replace": "var __t={plannedAt:null,duration:30,status:\"incomplete\",points:null,is_custom:!1},$bcxTodoDefaults=__t,$_t=({label:t,children:e})=>{const n=rt(\"bq0u7gdz\");",
-    "why": "Agenda: name the default To-Do fields their today view merges under cached to-dos, for our day view."
-  },
-  {
-    "group": "bcx",
-    "file": "content-scripts/all.js",
-    "find": "h_t=t=>{const e=rt(\"8o59jwpb\");try{const e=new Date",
-    "replace": "$bcxAgendaEvent=$bcxEv=>h_t($bcxEv),h_t=t=>{const e=rt(\"8o59jwpb\");try{const e=new Date",
+    "find": "O4e=e=>{const t=se(\"8o59jwpb\");try{const t=new Date",
+    "replace": "$bcxAgendaEvent=$bcxEv=>O4e($bcxEv),O4e=e=>{const t=se(\"8o59jwpb\");try{const t=new Date",
     "why": "Agenda: name their calendar-event normalizer, for our day view."
   },
   {
     "group": "bcx",
     "file": "content-scripts/all.js",
-    "find": "agenda:()=>{const t=rt(\"lc3atho1\");try{const{courseData:t,schedule:e,visibleCourseIds:n}=ett(),[r,a]=(0,cJt.useState)(new Date),[o,s]=(0,cJt.useState)([]),[i,c]=(0,cJt.useState)(!1),[l,d]=(0,cJt.useState)(new Date),u=(0,cJt.useRef)(!1),{options:h}=R4([\"clock_format\",\"todo_24hr\",\"auth\"]),f=\"24\"===(h.clock_format||(h.todo_24hr?\"24\":\"12\"))?\"HH:mm\":\"h:mm a\",m=h?.auth?.user?h?.auth?.user?.app_metadata?.plan_type||\"free\":\"none\",p=\"none\"!==m&&\"free\"!==m,y=p?r:new Date,g=z3(),b=D3(),{events:w}=u_t(),v=async()=>{const t=rt(\"9m5b7vnh\");try{if(u.current)return void 0,void 0;u.current=!0,c(!0);try{void 0,await y4(y,Qx(y,1))}catch(e){console.error(\"Error fetching agenda:\",e)}finally{c(!1),u.current=!1}}catch(n){throw at(t),n}finally{ot(t)}},x=()=>{const a=rt(\"sktj6ko0\");try{const a=P5(\"todo_cache\"),o=[];",
-    "replace": "agenda:()=>{const t=rt(\"lc3atho1\");try{const{courseData:t,schedule:e,visibleCourseIds:n}=ett(),[r,a]=(0,cJt.useState)(new Date),[o,s]=(0,cJt.useState)([]),[i,c]=(0,cJt.useState)(!1),[l,d]=(0,cJt.useState)(new Date),u=(0,cJt.useRef)(!1),{options:h}=R4([\"clock_format\",\"todo_24hr\",\"auth\"]),f=\"24\"===(h.clock_format||(h.todo_24hr?\"24\":\"12\"))?\"HH:mm\":\"h:mm a\",m=h?.auth?.user?h?.auth?.user?.app_metadata?.plan_type||\"free\":\"none\",p=\"none\"!==m&&\"free\"!==m,y=p?r:new Date,g=z3(),b=D3(),{events:w}=u_t(),$bcxAgendaCtx=globalThis.__bcx?.({feature:\"agenda_context\",ctx:{courseData:t,schedule:e,visibleCourseIds:n,overrides:g,planned:b,events:w.map($bcxAgendaEvent),timeFormat:f,loadRange:y4,todoCache:()=>P5(\"todo_cache\"),defaults:$bcxTodoDefaults,renderList:$bcxAgendaList}}),v=async()=>{const t=rt(\"9m5b7vnh\");try{if(u.current)return void 0,void 0;u.current=!0,c(!0);try{void 0,await y4(y,Qx(y,1))}catch(e){console.error(\"Error fetching agenda:\",e)}finally{c(!1),u.current=!1}}catch(n){throw at(t),n}finally{ot(t)}},x=()=>{const a=rt(\"sktj6ko0\");try{const a=P5(\"todo_cache\"),o=[];",
+    "find": "agenda:()=>{const e=se(\"toromg4j\");try{const{courseData:e,schedule:t,visibleCourseIds:a}=Pse(),[n,r]=(0,C1e.useState)(new Date),[s,o]=(0,C1e.useState)([]),[c,i]=(0,C1e.useState)(\"loading\"),[l,d]=(0,C1e.useState)(0),p=(0,C1e.useRef)(0),h=(()=>{const e=se(\"qs3w7akx\");try{const[e,t]=(0,C1e.useState)(()=>{const e=se(\"fhc4ai62\");try{return new Date}catch(t){throw oe(e),t}finally{ce(e)}});return(0,C1e.useEffect)(()=>{const e=se(\"zpyluaeh\");try{let e=0;const a=window.setTimeout(()=>{const a=se(\"o1smzyd5\");try{t(new Date),e=window.setInterval(()=>{const e=se(\"gzanzb3e\");try{return t(new Date)}catch(a){throw oe(e),a}finally{ce(e)}},6e4)}catch(n){throw oe(a),n}finally{ce(a)}},6e4-Date.now()%6e4);return()=>{const t=se(\"vmjzhg2x\");try{window.clearTimeout(a),window.clearInterval(e)}catch(n){throw oe(t),n}finally{ce(t)}}}catch(a){throw oe(e),a}finally{ce(e)}},[]),e}catch(t){throw oe(e),t}finally{ce(e)}})(),{options:u}=ote([\"clock_format\",\"todo_24hr\",\"auth\"]),g=\"24\"===(u.clock_format||(u.todo_24hr?\"24\":\"12\"))?\"HH:mm\":\"h:mm a\",m=u?.auth?.user?u?.auth?.user?.app_metadata?.plan_type||\"free\":\"none\",y=\"none\"!==m&&\"free\"!==m,f=y?n:new Date,b=O8(),w=B8(),{events:v}=P4e(),k=Boolean(nee(\"lms\")),x=(0,C1e.useCallback)(async()=>{const e=se(\"y0f3nc9f\");try{const e=++p.current,t=Dj(f),a=pj(t,1);if(!k||B9(t,a))return i(\"ready\"),void 0;i(\"loading\");const n=window.setTimeout(()=>{const t=se(\"a55danh8\");try{return e===p.current&&i(\"error\")}catch(a){throw oe(t),a}finally{ce(t)}},3e4);if(await qee(t,a),window.clearTimeout(n),e!==p.current)return;i(B9(t,a)?\"ready\":\"error\")}catch(t){throw oe(e),t}finally{ce(e)}},[n,y]),j=()=>{const r=se(\"d545fodl\");try{const r=nee(\"todo_cache\"),s=[]",
+    "replace": "agenda:()=>{const e=se(\"toromg4j\");try{const{courseData:e,schedule:t,visibleCourseIds:a}=Pse(),[n,r]=(0,C1e.useState)(new Date),[s,o]=(0,C1e.useState)([]),[c,i]=(0,C1e.useState)(\"loading\"),[l,d]=(0,C1e.useState)(0),p=(0,C1e.useRef)(0),h=(()=>{const e=se(\"qs3w7akx\");try{const[e,t]=(0,C1e.useState)(()=>{const e=se(\"fhc4ai62\");try{return new Date}catch(t){throw oe(e),t}finally{ce(e)}});return(0,C1e.useEffect)(()=>{const e=se(\"zpyluaeh\");try{let e=0;const a=window.setTimeout(()=>{const a=se(\"o1smzyd5\");try{t(new Date),e=window.setInterval(()=>{const e=se(\"gzanzb3e\");try{return t(new Date)}catch(a){throw oe(e),a}finally{ce(e)}},6e4)}catch(n){throw oe(a),n}finally{ce(a)}},6e4-Date.now()%6e4);return()=>{const t=se(\"vmjzhg2x\");try{window.clearTimeout(a),window.clearInterval(e)}catch(n){throw oe(t),n}finally{ce(t)}}}catch(a){throw oe(e),a}finally{ce(e)}},[]),e}catch(t){throw oe(e),t}finally{ce(e)}})(),{options:u}=ote([\"clock_format\",\"todo_24hr\",\"auth\"]),g=\"24\"===(u.clock_format||(u.todo_24hr?\"24\":\"12\"))?\"HH:mm\":\"h:mm a\",m=u?.auth?.user?u?.auth?.user?.app_metadata?.plan_type||\"free\":\"none\",y=\"none\"!==m&&\"free\"!==m,f=y?n:new Date,b=O8(),w=B8(),{events:v}=P4e(),k=Boolean(nee(\"lms\")),$bcxAgendaCtx=globalThis.__bcx?.({feature:\"agenda_context\",ctx:{courseData:e,schedule:t,visibleCourseIds:a,overrides:k?b:{},planned:w,events:v.map($bcxAgendaEvent),timeFormat:g,loadRange:qee,todoCache:()=>nee(\"todo_cache\"),defaults:$bcxTodoDefaults,renderList:$bcxAgendaList}}),x=(0,C1e.useCallback)(async()=>{const e=se(\"y0f3nc9f\");try{const e=++p.current,t=Dj(f),a=pj(t,1);if(!k||B9(t,a))return i(\"ready\"),void 0;i(\"loading\");const n=window.setTimeout(()=>{const t=se(\"a55danh8\");try{return e===p.current&&i(\"error\")}catch(a){throw oe(t),a}finally{ce(t)}},3e4);if(await qee(t,a),window.clearTimeout(n),e!==p.current)return;i(B9(t,a)?\"ready\":\"error\")}catch(t){throw oe(e),t}finally{ce(e)}},[n,y]),j=()=>{const r=se(\"d545fodl\");try{const r=nee(\"todo_cache\"),s=[]",
     "why": "Agenda widget: share its free data (course schedule, cached to-dos, overrides, planned sessions, events, the free range loader and their list component) with our day view (src/bcx/agenda.ts) on every render."
   },
   {
     "group": "bcx",
     "file": "content-scripts/all.js",
-    "find": "return(0,uJt.jsxs)(\"div\",{className:\"p-4 pt-3 bg-theme-0 text-theme-0 flex flex-col gap-3 h-full overflow-auto\",",
-    "replace": "return(0,uJt.jsxs)(\"div\",{ref:$bcxEl=>{$bcxEl&&globalThis.__bcx?.({feature:\"agenda_root\",el:$bcxEl})},className:\"p-4 pt-3 bg-theme-0 text-theme-0 flex flex-col gap-3 h-full overflow-auto\",",
+    "find": "return(0,N1e.jsxs)(\"div\",{className:l3e,children:[(0,N1e.jsxs)(p3e,{title:\"Agenda\",",
+    "replace": "return(0,N1e.jsxs)(\"div\",{ref:$bcxEl=>{$bcxEl&&globalThis.__bcx?.({feature:\"agenda_root\",el:$bcxEl})},className:l3e,children:[(0,N1e.jsxs)(p3e,{title:\"Agenda\",",
     "why": "Agenda widget: hand its root element to our day view, which draws other days over it."
   },
   {
     "group": "bcx",
     "file": "content-scripts/all.js",
-    "find": "if(!p)return W8(\"widgets_agenda_date_change_blocked\",{direction:t>r?\"forward\":\"backward\",plan_type:m},{sampleRate:.05}),uvt(\"agenda_date_change\"),void 0;",
-    "replace": "if(!p)return globalThis.__bcx?.({feature:\"agenda_date_change\",target:t}),void 0;",
+    "find": "if(!y)return Sse(\"widgets_agenda_date_change_blocked\",{direction:e>n?\"forward\":\"backward\",plan_type:m},{sampleRate:.05}),lEe(\"agenda_date_change\"),void 0;",
+    "replace": "if(!y)return globalThis.__bcx?.({feature:\"agenda_date_change\",target:e}),void 0;",
     "why": "Agenda arrows: hand the requested day to our day view instead of the Pro upsell; their widget itself stays on today."
   },
   {
     "group": "bcx",
     "file": "content-scripts/all.js",
-    "find": "\"aria-label\":\"Previous day\",onClick:()=>{const t=rt(\"nuqn2jqp\");try{return j(KE(r,1))}catch(e){throw at(t),e}finally{ot(t)}},className:\"p-1 hover:bg-theme-1 rounded transition-colors cursor-pointer relative\",children:[(0,uJt.jsx)(ZPt,{highlight:\"agenda_date_change\",className:\"absolute -top-0.5 -right-0.5 size-2.5\"})",
-    "replace": "\"aria-label\":\"Previous day\",onClick:()=>{const t=rt(\"nuqn2jqp\");try{return j(KE(r,1))}catch(e){throw at(t),e}finally{ot(t)}},className:\"p-1 hover:bg-theme-1 rounded transition-colors cursor-pointer relative\",children:[null",
+    "find": "\"aria-label\":\"Previous day\",className:\"relative\",onClick:()=>{const e=se(\"1jhggatp\");try{return S(bN(n,1))}catch(t){throw oe(e),t}finally{ce(e)}},children:[(0,N1e.jsx)(iHe,{highlight:\"agenda_date_change\",className:\"absolute top-0.5 right-0.5 size-2.5\"})",
+    "replace": "\"aria-label\":\"Previous day\",className:\"relative\",onClick:()=>{const e=se(\"1jhggatp\");try{return S(bN(n,1))}catch(t){throw oe(e),t}finally{ce(e)}},children:[null",
     "why": "Agenda: drop the Pro crown on the previous-day arrow."
   },
   {
     "group": "bcx",
     "file": "content-scripts/all.js",
-    "find": "\"aria-label\":\"Next day\",onClick:()=>{const t=rt(\"aktvwq55\");try{return j(Qx(r,1))}catch(e){throw at(t),e}finally{ot(t)}},className:\"p-1 hover:bg-theme-1 rounded transition-colors cursor-pointer relative\",children:[(0,uJt.jsx)(ZPt,{highlight:\"agenda_date_change\",className:\"absolute -top-0.5 -right-0.5 size-2.5\"})",
-    "replace": "\"aria-label\":\"Next day\",onClick:()=>{const t=rt(\"aktvwq55\");try{return j(Qx(r,1))}catch(e){throw at(t),e}finally{ot(t)}},className:\"p-1 hover:bg-theme-1 rounded transition-colors cursor-pointer relative\",children:[null",
+    "find": "\"aria-label\":\"Next day\",className:\"relative\",onClick:()=>{const e=se(\"b70nxkv8\");try{return S(pj(n,1))}catch(t){throw oe(e),t}finally{ce(e)}},children:[(0,N1e.jsx)(iHe,{highlight:\"agenda_date_change\",className:\"absolute top-0.5 right-0.5 size-2.5\"})",
+    "replace": "\"aria-label\":\"Next day\",className:\"relative\",onClick:()=>{const e=se(\"b70nxkv8\");try{return S(pj(n,1))}catch(t){throw oe(e),t}finally{ce(e)}},children:[null",
     "why": "Agenda: drop the Pro crown on the next-day arrow."
   },
   {
     "group": "removals",
     "file": "content-scripts/all.js",
-    "find": "(0,Jst.jsx)(Kst,{label:\"Auto-rotate theme\",",
-    "replace": "!1&&(0,Jst.jsx)(Kst,{label:\"Auto-rotate theme\",",
+    "find": "(0,Dhe.jsx)(Phe,{label:\"Auto-rotate theme\",",
+    "replace": "!1&&(0,Dhe.jsx)(Phe,{label:\"Auto-rotate theme\",",
     "why": "Auto-rotating themes: drop the rotate button from the Edit Canvas header (it opened the auto-rotate modal)."
   },
   {
     "group": "removals",
     "file": "content-scripts/all.js",
-    "find": "(0,FNt.jsxs)(PNt,{title:\"Auto-Rotate Theme\",",
-    "replace": "!1&&(0,FNt.jsxs)(PNt,{title:\"Auto-Rotate Theme\",",
+    "find": "(0,JBe.jsxs)(WBe,{title:\"Auto-Rotate Theme\",",
+    "replace": "!1&&(0,JBe.jsxs)(WBe,{title:\"Auto-Rotate Theme\",",
     "why": "Auto-rotating themes: drop the Auto-Rotate Theme section from the Appearance settings."
   },
   {
     "group": "bcx",
     "file": "content-scripts/all.js",
-    "find": "const z={items:m,startDate:d,setStartDate:u,",
-    "replace": "globalThis.__bcx?.({feature:\"todo_context\",setStartDate:u});const z={items:m,startDate:d,setStartDate:u,",
+    "find": "const M={items:g,startDate:d,setStartDate:p,",
+    "replace": "globalThis.__bcx?.({feature:\"todo_context\",setStartDate:p});const M={items:g,startDate:d,setStartDate:p,",
     "why": "To-Do provider: give our custom range (src/bcx/todoRange.ts) its free startDate setter, used to re-render/reload when our range changes."
   },
   {
     "group": "bcx",
     "file": "content-scripts/all.js",
-    "find": "I=()=>{const t=rt(\"wnvztgu3\");try{if(\"rolling\"===o.todo_period_start||\"custom\"===o.todo_time){const t=mk(d);",
-    "replace": "I=()=>{const t=rt(\"wnvztgu3\");try{const $bcx=globalThis.__bcxTodoRange;if($bcx?.active)return $bcx.range(d);if(\"rolling\"===o.todo_period_start||\"custom\"===o.todo_time){const t=mk(d);",
+    "find": "z=()=>{const e=se(\"wnvztgu3\");try{if(\"rolling\"===s.todo_period_start||\"custom\"===s.todo_time){const e=Dj(d);",
+    "replace": "z=()=>{const e=se(\"wnvztgu3\");try{const $bcx=globalThis.__bcxTodoRange;if($bcx?.active)return $bcx.range(d);if(\"rolling\"===s.todo_period_start||\"custom\"===s.todo_time){const e=Dj(d);",
     "why": "To-Do date range: while our custom range is active, our range math supplies the window the free list pipeline loads and buckets."
   },
   {
     "group": "bcx",
     "file": "content-scripts/all.js",
-    "find": "S=t=>{const e=rt(\"2yhasz02\");try{const e=\"next\"===t?1:-1;let n;if(\"rolling\"===o.todo_period_start)if(\"custom\"===o.todo_time&&\"months\"===(o.todo_custom_unit||\"days\"))n=Vx(d,e*(o.todo_custom_value||7));else{const t=\"day\"===o.todo_time?1:\"week\"===o.todo_time?7:\"custom\"===o.todo_time?N():30;n=Qx(d,e*t)}else if(\"day\"===o.todo_time)n=Qx(d,e);else if(\"week\"===o.todo_time)n=Ck(d,e);else if(\"custom\"===o.todo_time){const t=o.todo_custom_unit||\"days\",r=o.todo_custom_value||7;n=\"months\"===t?Vx(d,e*r):Qx(d,e*N())}else n=Vx(d,e);u(n)}",
-    "replace": "S=t=>{const e=rt(\"2yhasz02\");try{const $bcx=globalThis.__bcxTodoRange;if($bcx?.active)return u($bcx.step(d,t)),void 0;const e=\"next\"===t?1:-1;let n;if(\"rolling\"===o.todo_period_start)if(\"custom\"===o.todo_time&&\"months\"===(o.todo_custom_unit||\"days\"))n=Vx(d,e*(o.todo_custom_value||7));else{const t=\"day\"===o.todo_time?1:\"week\"===o.todo_time?7:\"custom\"===o.todo_time?N():30;n=Qx(d,e*t)}else if(\"day\"===o.todo_time)n=Qx(d,e);else if(\"week\"===o.todo_time)n=Ck(d,e);else if(\"custom\"===o.todo_time){const t=o.todo_custom_unit||\"days\",r=o.todo_custom_value||7;n=\"months\"===t?Vx(d,e*r):Qx(d,e*N())}else n=Vx(d,e);u(n)}",
+    "find": "N=e=>{const t=se(\"2yhasz02\");try{const t=\"next\"===e?1:-1;let a;if(\"rolling\"===s.todo_period_start)if(\"custom\"===s.todo_time&&\"months\"===(s.todo_custom_unit||\"days\"))a=uj(d,t*(s.todo_custom_value||7));else{const e=\"day\"===s.todo_time?1:\"week\"===s.todo_time?7:\"custom\"===s.todo_time?E():30;a=pj(d,t*e)}else if(\"day\"===s.todo_time)a=pj(d,t);else if(\"week\"===s.todo_time)a=Uj(d,t);else if(\"custom\"===s.todo_time){const e=s.todo_custom_unit||\"days\",n=s.todo_custom_value||7;a=\"months\"===e?uj(d,t*n):pj(d,t*E())}else a=uj(d,t);p(a)}",
+    "replace": "N=e=>{const t=se(\"2yhasz02\");try{const $bcx=globalThis.__bcxTodoRange;if($bcx?.active)return p($bcx.step(d,e)),void 0;const t=\"next\"===e?1:-1;let a;if(\"rolling\"===s.todo_period_start)if(\"custom\"===s.todo_time&&\"months\"===(s.todo_custom_unit||\"days\"))a=uj(d,t*(s.todo_custom_value||7));else{const e=\"day\"===s.todo_time?1:\"week\"===s.todo_time?7:\"custom\"===s.todo_time?E():30;a=pj(d,t*e)}else if(\"day\"===s.todo_time)a=pj(d,t);else if(\"week\"===s.todo_time)a=Uj(d,t);else if(\"custom\"===s.todo_time){const e=s.todo_custom_unit||\"days\",n=s.todo_custom_value||7;a=\"months\"===e?uj(d,t*n):pj(d,t*E())}else a=uj(d,t);p(a)}",
     "why": "To-Do arrows: step by our custom range length while it is active. The anchor is their whole step function, which holds both the start date and its setter."
   },
   {
     "group": "bcx",
     "file": "content-scripts/all.js",
-    "find": "y=\"custom\"===t.todo_time?p??\"Custom\":",
-    "replace": "y=globalThis.__bcxTodoRange?.active?globalThis.__bcxTodoRange.label:\"custom\"===t.todo_time?p??\"Custom\":",
+    "find": "y=\"custom\"===e.todo_time?m??\"Custom\":",
+    "replace": "y=globalThis.__bcxTodoRange?.active?globalThis.__bcxTodoRange.label:\"custom\"===e.todo_time?m??\"Custom\":",
     "why": "To-Do header timeframe label shows our range (e.g. \"10 Days\")."
   },
   {
     "group": "bcx",
     "file": "content-scripts/all.js",
-    "find": "Wre=()=>{const t=rt(\"8olop7b4\");try{const{settings:t,changeDate:e}=i2t(),{planType:n}=J8(),r=Hu.includes(n),a=document.querySelector(\"bettercanvas-portal\")?.shadowRoot?.getElementById(\"bettercanvas-portal\")||document.body,",
-    "replace": "Wre=()=>{const t=rt(\"8olop7b4\");try{const{settings:t,changeDate:e}=i2t(),{planType:n}=J8(),r=Hu.includes(n),a=document.querySelector(\"bettercanvas-portal\")?.shadowRoot?.getElementById(\"bettercanvas-portal\")||document.body,$bcxTodoPortal=a,",
+    "find": "ipt=()=>{const e=se(\"8olop7b4\");try{const{settings:e,changeDate:t}=R8e(),{planType:a}=Mse(),n=nh.includes(a),r=document.querySelector(\"bettercanvas-portal\")?.shadowRoot?.getElementById(\"bettercanvas-portal\")||document.body,",
+    "replace": "ipt=()=>{const e=se(\"8olop7b4\");try{const{settings:e,changeDate:t}=R8e(),{planType:a}=Mse(),n=nh.includes(a),r=document.querySelector(\"bettercanvas-portal\")?.shadowRoot?.getElementById(\"bettercanvas-portal\")||document.body,$bcxTodoPortal=r,",
     "why": "Dashboard To-Do header: name the portal its timeframe dropdown renders into, for our range picker."
   },
   {
     "group": "bcx",
     "file": "content-scripts/all.js",
-    "find": "onSelect:t=>{const e=rt(\"dcruznqg\");try{t.preventDefault(),mvt(\"todoCustomTimeframe\")}catch(n){throw at(e),n}finally{ot(e)}},children:[(0,uJt.jsxs)(\"span\",{className:\"inline-flex items-center gap-1.5\",children:[(0,uJt.jsx)(\"span\",{children:\"Custom\"}),(0,uJt.jsx)(Sd,{className:\"size-3\"}),(0,uJt.jsx)(yvt,{className:\"size-3\"})]})",
-    "replace": "onSelect:t=>{const e=rt(\"dcruznqg\");try{globalThis.__bcx?.({feature:\"todo_custom_range\",action:\"pick\",container:$bcxTodoPortal})}catch(n){throw at(e),n}finally{ot(e)}},children:[(0,uJt.jsxs)(\"span\",{className:\"inline-flex items-center gap-1.5\",children:[(0,uJt.jsx)(\"span\",{children:\"Custom\"}),(0,uJt.jsx)(Sd,{className:\"size-3\"})]})",
+    "find": "onSelect:e=>{const t=se(\"dcruznqg\");try{e.preventDefault(),hEe(\"todoCustomTimeframe\")}catch(a){throw oe(t),a}finally{ce(t)}},children:[(0,N1e.jsxs)(\"span\",{className:\"inline-flex items-center gap-1.5\",children:[(0,N1e.jsx)(\"span\",{children:\"Custom\"}),(0,N1e.jsx)(Bd,{className:\"size-3\"}),(0,N1e.jsx)(aEe,{className:\"size-3\"})]})",
+    "replace": "onSelect:e=>{const t=se(\"dcruznqg\");try{globalThis.__bcx?.({feature:\"todo_custom_range\",action:\"pick\",container:$bcxTodoPortal})}catch(a){throw oe(t),a}finally{ce(t)}},children:[(0,N1e.jsxs)(\"span\",{className:\"inline-flex items-center gap-1.5\",children:[(0,N1e.jsx)(\"span\",{children:\"Custom\"}),(0,N1e.jsx)(Bd,{className:\"size-3\"})]})",
     "why": "Dashboard To-Do header: \"Custom\" opens our range picker instead of the Pro upsell, and loses its Pro crown."
   },
   {
     "group": "bcx",
     "file": "content-scripts/all.js",
-    "find": "f=async e=>{const n=rt(\"l7ao0sv8\");try{if(\"custom\"",
-    "replace": "f=async e=>{const n=rt(\"l7ao0sv8\");try{\"custom\"!==e&&globalThis.__bcx?.({feature:\"todo_custom_range\",action:\"clear\"});if(\"custom\"",
+    "find": "u=async t=>{const a=se(\"l7ao0sv8\");try{if(\"custom\"",
+    "replace": "u=async t=>{const a=se(\"l7ao0sv8\");try{\"custom\"!==t&&globalThis.__bcx?.({feature:\"todo_custom_range\",action:\"clear\"});if(\"custom\"",
     "why": "Dashboard To-Do header: picking Day/Week/Month turns our custom range off (even when the preset is unchanged)."
   },
   {
     "group": "bcx",
     "file": "content-scripts/all.js",
-    "find": "(0,TPt.useEffect)(()=>{const e=rt(\"c4xjktvr\");try{n(!1!==t.card_bookmark_icons)}catch(r){throw at(e),r}finally{ot(e)}},[t.card_bookmark_icons]);const{portal:o}=bnt(),",
-    "replace": "(0,TPt.useEffect)(()=>{const e=rt(\"c4xjktvr\");try{n(!1!==t.card_bookmark_icons)}catch(r){throw at(e),r}finally{ot(e)}},[t.card_bookmark_icons]);const{portal:o}=bnt(),$bcxTodoPortal=o,",
+    "find": "(0,QYe.useEffect)(()=>{const t=se(\"c4xjktvr\");try{a(!1!==e.card_bookmark_icons)}catch(n){throw oe(t),n}finally{ce(t)}},[e.card_bookmark_icons]);const{portal:s}=Kce(),",
+    "replace": "(0,QYe.useEffect)(()=>{const t=se(\"c4xjktvr\");try{a(!1!==e.card_bookmark_icons)}catch(n){throw oe(t),n}finally{ce(t)}},[e.card_bookmark_icons]);const{portal:s}=Kce(),$bcxTodoPortal=s,",
     "why": "Settings > Dashboard: name the settings panel portal its dropdowns render into, for our range picker."
   },
   {
     "group": "bcx",
     "file": "content-scripts/all.js",
-    "find": "onSelect:t=>{const e=rt(\"5yl93yhb\");try{t.preventDefault(),mvt(\"todoCustomTimeframe\")}catch(n){throw at(e),n}finally{ot(e)}},children:[(0,PPt.jsxs)(\"span\",{className:\"inline-flex items-center gap-1.5\",children:[(0,PPt.jsx)(\"span\",{children:\"Custom\"}),(0,PPt.jsx)(Sd,{className:\"size-3\"}),(0,PPt.jsx)(yvt,{className:\"size-3\"})]})",
-    "replace": "onSelect:t=>{const e=rt(\"5yl93yhb\");try{globalThis.__bcx?.({feature:\"todo_custom_range\",action:\"pick\",container:$bcxTodoPortal})}catch(n){throw at(e),n}finally{ot(e)}},children:[(0,PPt.jsxs)(\"span\",{className:\"inline-flex items-center gap-1.5\",children:[(0,PPt.jsx)(\"span\",{children:\"Custom\"}),(0,PPt.jsx)(Sd,{className:\"size-3\"})]})",
+    "find": "onSelect:e=>{const t=se(\"5yl93yhb\");try{e.preventDefault(),hEe(\"todoCustomTimeframe\")}catch(a){throw oe(t),a}finally{ce(t)}},children:[(0,UYe.jsxs)(\"span\",{className:\"inline-flex items-center gap-1.5\",children:[(0,UYe.jsx)(\"span\",{children:\"Custom\"}),(0,UYe.jsx)(Bd,{className:\"size-3\"}),(0,UYe.jsx)(aEe,{className:\"size-3\"})]})",
+    "replace": "onSelect:e=>{const t=se(\"5yl93yhb\");try{globalThis.__bcx?.({feature:\"todo_custom_range\",action:\"pick\",container:$bcxTodoPortal})}catch(a){throw oe(t),a}finally{ce(t)}},children:[(0,UYe.jsxs)(\"span\",{className:\"inline-flex items-center gap-1.5\",children:[(0,UYe.jsx)(\"span\",{children:\"Custom\"}),(0,UYe.jsx)(Bd,{className:\"size-3\"})]})",
     "why": "Settings > Dashboard timeframe: \"Custom\" opens our range picker, in the dropdown's own portal (the page portal is scaled into the preview while the menu is open), and loses its Pro crown."
   },
   {
     "group": "bcx",
     "file": "content-scripts/all.js",
-    "find": "const{portal:y,setActiveTab:g}=bnt(),b=t=>{const e=rt(\"skhc4w3g\");",
-    "replace": "const{portal:y,setActiveTab:g}=bnt(),$bcxTodoPortal=y,b=t=>{const e=rt(\"skhc4w3g\");",
+    "find": "const{portal:b,setActiveTab:w}=Kce(),v=e=>{const t=se(\"skhc4w3g\");",
+    "replace": "const{portal:b,setActiveTab:w}=Kce(),$bcxTodoPortal=b,v=e=>{const t=se(\"skhc4w3g\");",
     "why": "Settings > To-Do: name the settings panel portal its dropdowns render into, for our range picker."
   },
   {
     "group": "bcx",
     "file": "content-scripts/all.js",
-    "find": "onSelect:t=>{const e=rt(\"h7m0wzbp\");try{t.preventDefault(),mvt(\"todoCustomTimeframe\")}catch(n){throw at(e),n}finally{ot(e)}},children:[(0,JPt.jsxs)(\"span\",{className:\"inline-flex items-center gap-1.5\",children:[(0,JPt.jsx)(\"span\",{children:\"Custom\"}),(0,JPt.jsx)(Sd,{className:\"size-3\"}),(0,JPt.jsx)(yvt,{className:\"size-3\"})]})",
-    "replace": "onSelect:t=>{const e=rt(\"h7m0wzbp\");try{globalThis.__bcx?.({feature:\"todo_custom_range\",action:\"pick\",container:$bcxTodoPortal})}catch(n){throw at(e),n}finally{ot(e)}},children:[(0,JPt.jsxs)(\"span\",{className:\"inline-flex items-center gap-1.5\",children:[(0,JPt.jsx)(\"span\",{children:\"Custom\"}),(0,JPt.jsx)(Sd,{className:\"size-3\"})]})",
+    "find": "onSelect:e=>{const t=se(\"h7m0wzbp\");try{e.preventDefault(),hEe(\"todoCustomTimeframe\")}catch(a){throw oe(t),a}finally{ce(t)}},children:[(0,lHe.jsxs)(\"span\",{className:\"inline-flex items-center gap-1.5\",children:[(0,lHe.jsx)(\"span\",{children:\"Custom\"}),(0,lHe.jsx)(Bd,{className:\"size-3\"}),(0,lHe.jsx)(aEe,{className:\"size-3\"})]})",
+    "replace": "onSelect:e=>{const t=se(\"h7m0wzbp\");try{globalThis.__bcx?.({feature:\"todo_custom_range\",action:\"pick\",container:$bcxTodoPortal})}catch(a){throw oe(t),a}finally{ce(t)}},children:[(0,lHe.jsxs)(\"span\",{className:\"inline-flex items-center gap-1.5\",children:[(0,lHe.jsx)(\"span\",{children:\"Custom\"}),(0,lHe.jsx)(Bd,{className:\"size-3\"})]})",
     "why": "Settings > To-Do timeframe: \"Custom\" opens our range picker, in the dropdown's own portal (the page portal is scaled into the preview while the menu is open), and loses its Pro crown."
   },
   {
     "group": "bcx",
     "file": "content-scripts/all.js",
-    "find": "Yee=({title:t,titlePlaceholder:e,onChangeTitle:n,status:r,plannedAt:a,duration:o,onChangeStatus:s,onPickPlannedAt:i,onChangeDuration:c,onRemove:l,portal:d,todo_24hr:u,autoFocusTitle:h,isRestricted:f})=>{const m=rt(\"snnav1io\");try{const m=(t,e)=>{const n=rt(\"9d5564ft\");try{return D$(t,e)??\"\"}catch(r){throw at(n),r}finally{ot(n)}},p=Oee(a),y=Pee(a),",
-    "replace": "Yee=({title:t,titlePlaceholder:e,onChangeTitle:n,status:r,plannedAt:a,duration:o,onChangeStatus:s,onPickPlannedAt:i,onChangeDuration:c,onRemove:l,portal:d,todo_24hr:u,autoFocusTitle:h,isRestricted:f,assignmentId:$bcxId})=>{const m=rt(\"snnav1io\");try{const $bcxS=globalThis.__bcxSessionTime,$bcxM=$bcxReact.useSyncExternalStore($bcxS?.subscribe??(()=>()=>{}),()=>$bcxS?.get($bcxId)??null),$bcxAt=$bcxS?.at(a,$bcxM)??null,$bcxPick=$bcxEl=>{$bcxEl&&globalThis.__bcx?.({feature:\"session_time_picker\",el:$bcxEl,id:$bcxId,plannedAt:a,h24:!!u,pickAllDay:()=>i(null,1439)})};const m=(t,e)=>{const n=rt(\"9d5564ft\");try{return D$(t,e)??\"\"}catch(r){throw at(n),r}finally{ot(n)}},p=$bcxAt??Oee(a),y=!$bcxAt&&Pee(a),",
+    "find": "xit=({title:e,titlePlaceholder:t,onChangeTitle:a,status:n,plannedAt:r,duration:s,onChangeStatus:o,onPickPlannedAt:c,onChangeDuration:i,onRemove:l,portal:d,todo_24hr:p,autoFocusTitle:h,isRestricted:u})=>{const g=se(\"snnav1io\");try{const g=(e,t)=>{const a=se(\"9d5564ft\");try{return j1(e,t)??\"\"}catch(n){throw oe(a),n}finally{ce(a)}},m=mit(r),y=git(r),",
+    "replace": "xit=({title:e,titlePlaceholder:t,onChangeTitle:a,status:n,plannedAt:r,duration:s,onChangeStatus:o,onPickPlannedAt:c,onChangeDuration:i,onRemove:l,portal:d,todo_24hr:p,autoFocusTitle:h,isRestricted:u,assignmentId:$bcxId})=>{const g=se(\"snnav1io\");try{const $bcxS=globalThis.__bcxSessionTime,$bcxM=$bcxReact.useSyncExternalStore($bcxS?.subscribe??(()=>()=>{}),()=>$bcxS?.get($bcxId)??null),$bcxAt=$bcxS?.at(r,$bcxM)??null,$bcxPick=$bcxEl=>{$bcxEl&&globalThis.__bcx?.({feature:\"session_time_picker\",el:$bcxEl,id:$bcxId,plannedAt:r,h24:!!p,pickAllDay:()=>c(null,1439)})};const g=(e,t)=>{const a=se(\"9d5564ft\");try{return j1(e,t)??\"\"}catch(n){throw oe(a),n}finally{ce(a)}},m=$bcxAt??mit(r),y=!$bcxAt&&git(r),",
     "why": "Focus-session row: show our time of day (src/bcx/sessionTime.ts) on top of its free all-day date, re-rendering when our stored times change. The session id is the row's assignmentId prop (the session's id), which the row itself doesn't read."
   },
   {
     "group": "bcx",
     "file": "content-scripts/all.js",
-    "find": "(0,Mee.jsx)(Aee,{value:g,isAllDay:y,gated:f,",
-    "replace": "f?(0,Mee.jsx)(\"div\",{className:\"flex flex-col w-48 max-h-[340px] overflow-hidden\",ref:$bcxPick}):(0,Mee.jsx)(Aee,{value:g,isAllDay:y,gated:f,",
+    "find": "(0,lit.jsx)(nit,{value:f,isAllDay:y,gated:u,",
+    "replace": "u?(0,lit.jsx)(\"div\",{className:\"flex flex-col w-48 max-h-[340px] overflow-hidden\",ref:$bcxPick}):(0,lit.jsx)(nit,{value:f,isAllDay:y,gated:u,",
     "why": "Focus-session \"Planned at\" popover: our time-of-day column replaces their Pro-gated time picker; it plans the date through their free all-day path."
   },
   {
     "group": "bcx",
     "file": "content-scripts/all.js",
-    "find": "children:\"Planned at\"}),f&&(0,Mee.jsx)(yvt,{className:\"size-3\"})",
+    "find": "children:\"Planned at\"}),u&&(0,lit.jsx)(aEe,{className:\"size-3\"})",
     "replace": "children:\"Planned at\"}),null",
     "why": "Focus-session row: drop the Pro crown on \"Planned at\" (its time comes from our picker now)."
   },
   {
     "group": "telemetry",
     "file": "background.js",
-    "find": "const e=y(\"9popk2gd\");try{try{const t=await No([\"anonymous_usage_data\"",
-    "replace": "const e=y(\"9popk2gd\");try{return!1;try{const t=await No([\"anonymous_usage_data\"",
+    "find": "const e=g(\"9popk2gd\");try{try{const t=await ti([\"anonymous_usage_data\"",
+    "replace": "const e=g(\"9popk2gd\");try{return!1;try{const t=await ti([\"anonymous_usage_data\"",
     "why": "Analytics consent check (is): always off, so PostHog capture (cs) returns before minting an analytics_id or POSTing to us.i.posthog.com (extension_installed/updated/first_run, storage_migration_completed, referral_code_captured, settings_push_aborted)."
   },
   {
     "group": "telemetry",
     "file": "content-scripts/all.js",
-    "find": "const t=rt(\"9popk2gd\");try{try{const e=await $m([\"anonymous_usage_data\"",
-    "replace": "const t=rt(\"9popk2gd\");try{return!1;try{const e=await $m([\"anonymous_usage_data\"",
+    "find": "const e=se(\"9popk2gd\");try{try{const t=await bm([\"anonymous_usage_data\"",
+    "replace": "const e=se(\"9popk2gd\");try{return!1;try{const t=await bm([\"anonymous_usage_data\"",
     "why": "Analytics consent check (S2): always off. PostHog capture (I2) then never POSTs to us.i.posthog.com, for every call site (script_loaded, app_used, feature_used, widget/theme/todo events, paywall and upgrade views) and the trackEvent adapter (JRe -> I2). The startup /users/merge-analytics call checks it too, so the anonymous analytics_id is never linked to an account."
   },
   {
     "group": "telemetry",
     "file": "content-scripts/viewer.js",
-    "find": "const e=te(\"9popk2gd\");try{try{const t=await Gh([\"anonymous_usage_data\"",
-    "replace": "const e=te(\"9popk2gd\");try{return!1;try{const t=await Gh([\"anonymous_usage_data\"",
+    "find": "const e=ne(\"9popk2gd\");try{try{const t=await bf([\"anonymous_usage_data\"",
+    "replace": "const e=ne(\"9popk2gd\");try{return!1;try{const t=await bf([\"anonymous_usage_data\"",
     "why": "Analytics consent check in the Canvas file viewer (kh): always off, so PostHog capture (xh) never POSTs to us.i.posthog.com. Its only callers are annotation events, which the file-annotations removal already stops; this keeps telemetry off if annotations come back."
   },
   {
     "group": "cloud",
     "file": "content-scripts/all.js",
-    "find": "async function sy(t){const e=rt(\"83lrudd4\");try{const{path",
-    "replace": "async function sy(t){const e=rt(\"83lrudd4\");try{if(![\"/themes\",\"/themes/:code\",\"/themes/comments\",\"/themes/check-limits\",\"/sticker-palette\"].includes(t.path))return{data:null,error:{status:401,message:\"Not signed in\"},rewards:null};const{path",
+    "find": "async function _y(e){const t=se(\"83lrudd4\");try{const{path",
+    "replace": "async function _y(e){const t=se(\"83lrudd4\");try{if(![\"/themes\",\"/themes/:code\",\"/themes/comments\",\"/themes/check-limits\",\"/sticker-palette\"].includes(e.path))return{data:null,error:{status:401,message:\"Not signed in\"},rewards:null};const{path",
     "why": "Backend API client (_p): sends with allowAnonymous, so without an account it still sends to api.bettercampus.com under a persistent X-Device-ID. That includes every to-do edit (/overrides/update, with plaintext assignment title, course code, due date and status), class schedule edits (/schedules/sync: course name, code, periods) and to-do lookups (/overrides). Answer every path locally with the 401 a signed-out request gets, except the public GETs the community theme browser reads."
   },
   {
     "group": "cloud",
     "file": "background.js",
-    "find": "async function Wo(e){const t=y(\"83lrudd4\");try{const{path",
-    "replace": "async function Wo(e){const t=y(\"83lrudd4\");try{return{data:null,error:{status:401,message:\"Not signed in\"},rewards:null};const{path",
+    "find": "async function uc(e){const t=g(\"83lrudd4\");try{const{path",
+    "replace": "async function uc(e){const t=g(\"83lrudd4\");try{return{data:null,error:{status:401,message:\"Not signed in\"},rewards:null};const{path",
     "why": "Background copy of the backend API client (Jo): its only paths are account sync (encryption key, settings push, grade history). Answer locally with the 401 a signed-out request gets."
   },
   {
     "group": "perf",
     "file": "content-scripts/all.js",
-    "find": "async function X(t,r){const a=Math.random().toString(36).substring(2,15),o=[];if(r.inheritStyles||o.push(\"/* WXT Shadow Root Reset */ :host{all:initial !important;}\"),r.css&&o.push(r.css),\"ui\"===t.options?.cssInjectionMode){const t=await async function(){const t=e.runtime.getURL(\"/content-scripts/all.css\");try{return await(await fetch(t)).text()}catch(r){return n.warn(`Failed to load styles @ ${t}. Did you forget to import the stylesheet in your entrypoint?`,r),\"\"}}();o.push(t.replaceAll(\":root\",\":host\"))}const{shadowCss:s,documentCss:i}=function(t){return{documentCss:Array.from(t.matchAll(F),t=>t[0]).join(\"\").trim(),shadowCss:t.replace(F,\"\").trim()}}(o.join(\"\\n\").trim())",
-    "replace": "async function X(t,r){const a=Math.random().toString(36).substring(2,15),o=[];if(r.inheritStyles||o.push(\"/* WXT Shadow Root Reset */ :host{all:initial !important;}\"),r.css&&o.push(r.css),\"ui\"===t.options?.cssInjectionMode){const t=await(X.$css??=async function(){const t=e.runtime.getURL(\"/content-scripts/all.css\");try{return(await(await fetch(t)).text()).replaceAll(\":root\",\":host\")}catch(r){return X.$css=void 0,n.warn(`Failed to load styles @ ${t}. Did you forget to import the stylesheet in your entrypoint?`,r),\"\"}}());o.push(t)}const{shadowCss:s,documentCss:i}=(t=>(X.$split??=new Map).get(t)??X.$split.set(t,function(t){return{documentCss:Array.from(t.matchAll(F),t=>t[0]).join(\"\").trim(),shadowCss:t.replace(F,\"\").trim()}}(t)).get(t))(o.join(\"\\n\").trim())",
+    "find": "async function X(e,n){const r=Math.random().toString(36).substring(2,15),s=[];if(n.inheritStyles||s.push(\"/* WXT Shadow Root Reset */ :host{all:initial !important;}\"),n.css&&s.push(n.css),\"ui\"===e.options?.cssInjectionMode){const e=await async function(){const e=t.runtime.getURL(\"/content-scripts/all.css\");try{return await(await fetch(e)).text()}catch(n){return a.warn(`Failed to load styles @ ${e}. Did you forget to import the stylesheet in your entrypoint?`,n),\"\"}}();s.push(e.replaceAll(\":root\",\":host\"))}const{shadowCss:o,documentCss:c}=function(e){return{documentCss:Array.from(e.matchAll(F),e=>e[0]).join(\"\").trim(),shadowCss:e.replace(F,\"\").trim()}}(s.join(\"\\n\").trim())",
+    "replace": "async function X(e,n){const r=Math.random().toString(36).substring(2,15),s=[];if(n.inheritStyles||s.push(\"/* WXT Shadow Root Reset */ :host{all:initial !important;}\"),n.css&&s.push(n.css),\"ui\"===e.options?.cssInjectionMode){const e=await(X.$css??=async function(){const e=t.runtime.getURL(\"/content-scripts/all.css\");try{return(await(await fetch(e)).text()).replaceAll(\":root\",\":host\")}catch(n){return X.$css=void 0,a.warn(`Failed to load styles @ ${e}. Did you forget to import the stylesheet in your entrypoint?`,n),\"\"}}());s.push(e)}const{shadowCss:o,documentCss:c}=(e=>(X.$split??=new Map).get(e)??X.$split.set(e,function(e){return{documentCss:Array.from(e.matchAll(F),e=>e[0]).join(\"\").trim(),shadowCss:e.replace(F,\"\").trim()}}(e)).get(e))(s.join(\"\\n\").trim())",
     "why": "Shadow-root UIs (X, WXT's createShadowRootUi): fetch all.css (218 KB) and rewrite its :root rules once per page instead of on every mount, and split it into its document (@property, @font-face) and shadow rules once per page; each split regex-scans all of all.css, a few milliseconds per mount, and a Canvas page mounts many UIs. Both caches live on the function itself. A failed fetch is retried by the next mount, as before."
   },
   {
     "group": "fixes",
     "file": "content-scripts/all.js",
-    "find": "opacity:h?.5:1},m=t.code||t.default;",
-    "replace": "opacity:h?.5:1},m=(t.name&&t.name!==t.originalName?t.name:\"\")||t.code||t.default;",
+    "find": "opacity:h?.5:1},g=e.code||e.default;",
+    "replace": "opacity:h?.5:1},g=(e.name&&e.name!==e.originalName?e.name:\"\")||e.code||e.default;",
     "why": "Sidebar course list: label a course with the name you gave it in the card editor (Edit card > Name), as the dashboard card does, instead of always its code. Courses you haven't renamed keep showing their code. 'Renamed' is upstream's own test (name set and different from the LMS's original name, as in applyCardText)."
   },
   {
     "group": "fixes",
     "file": "content-scripts/all.js",
-    "find": "t?(await ep({pending_hide_logo_confirmation:!0}),e.runtime.sendMessage({action:\"SHARED_COMPONENT_REQUEST\",payload:{component:\"puzzleIconGuide\",active:!0}})):await l4({hide_bettercanvas_logo:!1,pending_hide_logo_confirmation:!1})",
-    "replace": "await l4({hide_bettercanvas_logo:t,pending_hide_logo_confirmation:!1})",
+    "find": "e?(await vm({pending_hide_logo_confirmation:!0}),t.runtime.sendMessage({action:\"SHARED_COMPONENT_REQUEST\",payload:{component:\"puzzleIconGuide\",active:!0}})):await Ree({hide_bettercanvas_logo:!1,pending_hide_logo_confirmation:!1})",
+    "replace": "await Ree({hide_bettercanvas_logo:e,pending_hide_logo_confirmation:!1})",
     "why": "Settings > Sidebar > Hide BetterCampus Logo: apply the switch right away. Upstream left the switch off, marked the hide as pending and opened a guide (with a Chrome screenshot) asking for a click on the BetterCampus toolbar icon; only that click hid the button, and closing the guide cancelled it. With the button hidden, the menu still opens from the toolbar button on a Canvas tab and from the search bar's 'Open BetterCampus'."
   },
   {
     "group": "fixes",
     "file": "content-scripts/all.js",
-    "find": "}(t,0,e);return{default:n?\"darker\":\"lighter\",darker:n?t:r,lighter:n?r:t}",
-    "replace": "}(t,0,e);return{default:n?\"darker\":\"lighter\",darker:n?t:globalThis.__bcxDarkPreset?.(t,e)??r,lighter:n?r:t}",
+    "find": "}(e,0,t);return{default:a?\"darker\":\"lighter\",darker:a?e:n,lighter:a?n:e}",
+    "replace": "}(e,0,t);return{default:a?\"darker\":\"lighter\",darker:a?e:globalThis.__bcxDarkPreset?.(e,t)??n,lighter:a?n:e}",
     "why": "Dark mode with a light theme: Tb (span 94p8m062) makes the dark palette from the theme's light one by taking 40% off each color's HSL lightness and graying it, so a cream page turned mid khaki under near-black text and links, and a dark sidebar got lighter. Its dark palette now comes from src/bcx/darkPreset.ts (t = the theme's palette, e = their var() resolver), falling back to theirs if ours returns nothing. Every path that applies, previews or edits a theme goes through Tb."
   },
   {

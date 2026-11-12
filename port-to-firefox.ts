@@ -179,7 +179,6 @@ const deadAssets = [
 	"icon/icon-19.png",
 	"icon/icon-38.png",
 	"icon/iconwpadding.png",
-	"icon/oldicon-128.png",
 ];
 const dead = deadAssets.flatMap((pattern) => {
 	const hits = [...new Bun.Glob(pattern).scanSync(outDir)];
@@ -355,7 +354,7 @@ for (const file of new Bun.Glob("**/*.js").scanSync(outDir)) {
 	parse(code, { ecmaVersion: "latest", sourceType: "script" });
 	const size = Buffer.byteLength(code);
 	if (size >= MAX_JS_BYTES)
-		throw new Error(`${file} is over AMO's 5 MiB parse limit`);
+		throw new Error(`${file} is ${kib(size)}, over AMO's 5 MiB parse limit`);
 	await Bun.write(path, code);
 	console.log(`  ${file}: ${kib(Buffer.byteLength(src))} → ${kib(size)}`);
 }

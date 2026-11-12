@@ -49,7 +49,17 @@ type Ctx = {
 	loadRange: (start: Date, end: Date) => Promise<unknown>;
 	todoCache: () => { todo?: Todo[] } | undefined;
 	defaults: Partial<Todo>;
-	renderList: (el: HTMLElement, items: AgendaItem[]) => { unmount(): void };
+	renderList: (el: HTMLElement, props: ListProps) => { unmount(): void };
+};
+
+// Props of their day list component (10.0.0). Off today it lists the day's
+// items under `dayLabel`, with no "now" section.
+type ListProps = {
+	items: AgendaItem[];
+	now: Date;
+	isToday: boolean;
+	dayLabel: string;
+	formatTime: (d: Date) => string;
 };
 
 const DAY = 86_400_000;
@@ -153,19 +163,21 @@ export function buildDay(ctx: Ctx, date: Date): AgendaItem[] {
 
 type Shape = [tag: string, attrs: Record<string, string>];
 const ICONS = {
+	left: [
+		["path", { d: "m12 19-7-7 7-7" }],
+		["path", { d: "M19 12H5" }],
+	],
+	right: [
+		["path", { d: "M5 12h14" }],
+		["path", { d: "m12 5 7 7-7 7" }],
+	],
 	calendar: [
 		["rect", { x: "3", y: "4", width: "18", height: "18", rx: "2" }],
 		["path", { d: "M16 2v4M8 2v4M3 10h18" }],
 	],
-	left: [["path", { d: "M19 12H5M12 19l-7-7 7-7" }]],
-	right: [["path", { d: "M5 12h14M12 5l7 7-7 7" }]],
-	clock: [
-		["circle", { cx: "12", cy: "12", r: "10" }],
-		["path", { d: "M12 6v6l4 2" }],
-	],
-	alert: [
-		["circle", { cx: "12", cy: "12", r: "10" }],
-		["path", { d: "M12 8v4M12 16h.01" }],
+	close: [
+		["path", { d: "M18 6 6 18" }],
+		["path", { d: "m6 6 12 12" }],
 	],
 } satisfies Record<string, Shape[]>;
 
@@ -177,16 +189,19 @@ function svgEl(tag: string, attrs: Record<string, string>) {
 	return node;
 }
 
-function icon(name: keyof typeof ICONS, cls: string) {
+function icon(name: keyof typeof ICONS, cls = "") {
 	const svg = svgEl("svg", {
 		viewBox: "0 0 24 24",
+		width: "24",
+		height: "24",
 		fill: "none",
 		stroke: "currentColor",
 		"stroke-width": "2",
 		"stroke-linecap": "round",
 		"stroke-linejoin": "round",
-		class: cls,
+		"aria-hidden": "true",
 	});
+	if (cls) svg.setAttribute("class", cls);
 	for (const [tag, attrs] of ICONS[name] as Shape[])
 		svg.append(svgEl(tag, attrs));
 	return svg;
@@ -199,12 +214,41 @@ function el(tag: string, cls: string, ...children: (Node | string)[]) {
 	return node;
 }
 
+// Their widget's classes (10.0.0), so our day looks like their today: the
+// widget body, its header row, and their Button's subtle icon-sm and ghost sm
+// variants.
+const BODY =
+	"flex h-full min-h-0 flex-col gap-3 px-4 pt-3 pb-4 text-theme-0 bg-theme-0";
+const HEADER = "flex h-8 shrink-0 items-center gap-2 -mr-2";
+const TITLE =
+	"min-w-0 flex-1 truncate text-sm leading-5 font-extrabold tracking-[-0.02em] text-theme-0";
+const BUTTON =
+	"bc-btn bc-hover-transition disabled:pointer-events-none [&_svg]:pointer-events-none shrink-0 [&_svg]:shrink-0";
+const HOVER =
+	"hover:bg-[color-mix(in_oklab,var(--bctext-0,currentColor)_8%,transparent)] active:translate-y-px";
+const ICON_BUTTON = `${BUTTON} text-theme-1 ${HOVER} hover:text-theme-0 size-8 rounded-[10px] [&_svg:not([class*='size-'])]:size-4`;
+const LABEL_BUTTON = `${BUTTON} ${HOVER} h-8 rounded-[10px] gap-1.5 text-[13px] has-[>svg]:px-2.5 [&_svg:not([class*='size-'])]:size-[15px] min-w-[72px] px-2 font-medium text-theme-0`;
+const SKELETON = "bc-shimmer rounded-md bg-current/[0.07] text-theme-0";
+const ROW =
+	"grid grid-cols-[72px_minmax(0,1fr)] items-center gap-3 rounded-lg px-3 py-1";
+
 function relativeLabel(date: Date) {
 	const d = dayDiff(date, new Date());
 	if (d === 0) return "Today";
 	if (d === 1) return "Tomorrow";
 	if (d === -1) return "Yesterday";
 	return d > 0 ? `In ${d} days` : `${-d} days ago`;
+}
+
+// date-fns patterns their widget formats with: "HH:mm" or "h:mm a".
+function timeFormatter(pattern: string) {
+	const h24 = pattern.startsWith("HH");
+	return (d: Date) => {
+		const m = String(d.getMinutes()).padStart(2, "0");
+		if (h24) return `${String(d.getHours()).padStart(2, "0")}:${m}`;
+		const h = d.getHours() % 12 || 12;
+		return `${h}:${m} ${d.getHours() < 12 ? "AM" : "PM"}`;
+	};
 }
 
 let ctx: Ctx | null = null;
@@ -231,14 +275,70 @@ function showDay(date: Date) {
 	if (!view) {
 		root.style.position = "relative";
 		const el = document.createElement("div");
-		el.className =
-			"p-4 pt-3 bg-theme-0 text-theme-0 flex flex-col gap-3 h-full overflow-auto";
+		el.className = BODY;
 		el.style.cssText = "position:absolute;inset:0;z-index:5";
 		root.append(el);
-		view = { el, date, list: null, timer: 0, seq: 0 };
+		const v = { el, date, list: null, timer: 0, seq: 0 };
+		// Closing their widget detaches ours with it; stop and drop the list.
+		v.timer = window.setInterval(() => {
+			if (!el.isConnected && view === v) closeView();
+		}, 1000);
+		view = v;
 	}
 	view.date = startOfDay(date);
 	render(view.date);
+}
+
+function iconButton(
+	label: string,
+	name: keyof typeof ICONS,
+	onClick: () => void,
+) {
+	const b = el("button", ICON_BUTTON, icon(name));
+	b.setAttribute("type", "button");
+	b.setAttribute("aria-label", label);
+	b.addEventListener("click", onClick);
+	return b;
+}
+
+function loading() {
+	const block = (cls: string, width?: string) => {
+		const d = el("div", `${SKELETON} ${cls}`);
+		if (width) d.style.width = width;
+		return d;
+	};
+	const box = el(
+		"div",
+		"flex min-h-0 flex-1 flex-col gap-1 overflow-hidden",
+		block("my-[2.5px] h-[11px] w-24"),
+		el(
+			"div",
+			"flex flex-col",
+			...[70, 58, 46, 34].map((w) =>
+				el("div", ROW, block("my-0.5 h-4 w-14"), block("my-0.5 h-4", `${w}%`)),
+			),
+		),
+	);
+	box.setAttribute("role", "status");
+	box.setAttribute("aria-label", "Loading your agenda");
+	return box;
+}
+
+function empty() {
+	return el(
+		"div",
+		"flex flex-col items-center rounded-lg border border-dashed text-center justify-center px-3 py-3 border-theme min-h-0 flex-1",
+		el(
+			"p",
+			"font-extrabold tracking-[-0.02em] text-sm text-theme-0",
+			"Nothing scheduled",
+		),
+		el(
+			"p",
+			"mx-auto text-pretty max-w-[38ch] text-sm mt-1.5 text-theme-1",
+			"Classes and tasks for this day show up here.",
+		),
+	);
 }
 
 async function render(date: Date) {
@@ -247,87 +347,31 @@ async function render(date: Date) {
 	const seq = ++v.seq;
 	v.list?.unmount();
 	v.list = null;
-	clearInterval(v.timer);
 
-	const navButton = (dir: "left" | "right") => {
-		const b = el(
-			"button",
-			"p-1 hover:bg-theme-1 rounded transition-colors cursor-pointer relative",
-			icon(dir, "h-4 w-4"),
-		);
-		b.setAttribute("aria-label", dir === "left" ? "Previous day" : "Next day");
-		b.addEventListener("click", () =>
-			showDay(addDays(v.date, dir === "left" ? -1 : 1)),
-		);
-		return b;
-	};
-	const today = el(
-		"button",
-		"text-xs text-theme-1 italic hover:text-theme-0 transition-colors cursor-pointer",
-		"Jump to today",
-	);
-	today.addEventListener("click", closeView);
+	const label = relativeLabel(date);
+	const jump = el("button", LABEL_BUTTON, label);
+	jump.setAttribute("type", "button");
+	jump.setAttribute("aria-label", `${label}, jump to today`);
+	jump.addEventListener("click", closeView);
 
-	const clockText = el("p", "", "");
-	const tick = () => {
-		// Closing their widget detaches ours with it; stop the clock and list.
-		if (!v.el.isConnected) return closeView();
-		clockText.textContent = new Date().toLocaleTimeString("en-US", {
-			hour: ctx?.timeFormat.startsWith("HH") ? "2-digit" : "numeric",
-			minute: "2-digit",
-			hour12: !ctx?.timeFormat.startsWith("HH"),
-		});
-	};
-	v.timer = window.setInterval(tick, 1000);
-	tick();
-
-	const counts = el("div", "flex items-center gap-2");
-	const body = el(
+	const header = el(
 		"div",
-		"flex items-center justify-center py-8",
-		el("div", "text-theme-1", "Loading schedule..."),
-	);
-
-	v.el.replaceChildren(
-		el(
-			"div",
-			// pr-8 keeps the arrows clear of the widget's close button.
-			"flex min-h-8 items-center justify-between pr-8",
-			el(
-				"div",
-				"flex items-center gap-2",
-				icon("calendar", "h-5 w-5 text-theme-0"),
-				el("h1", "text-lg text-theme-0 font-semibold", "Agenda"),
-			),
-			el(
-				"div",
-				"flex items-center justify-between gap-2",
-				el("div", "flex items-center gap-2", today, navButton("left")),
-				el(
-					"div",
-					"flex items-center gap-2",
-					el("p", "text-sm", relativeLabel(date)),
-				),
-				navButton("right"),
-			),
+		HEADER,
+		el("h2", TITLE, "Agenda"),
+		iconButton("Previous day", "left", () => showDay(addDays(v.date, -1))),
+		jump,
+		iconButton("Next day", "right", () => showDay(addDays(v.date, 1))),
+		// Ours covers their header, close button included; press theirs.
+		iconButton("Close Agenda", "close", () =>
+			root
+				?.querySelector<HTMLElement>('button[aria-label="Close Agenda"]')
+				?.click(),
 		),
-		el(
-			"div",
-			"flex items-center justify-between text-sm",
-			el(
-				"div",
-				"flex items-center gap-3",
-				el(
-					"p",
-					"",
-					date.toLocaleDateString("en-US", { month: "long", day: "numeric" }),
-				),
-				counts,
-			),
-			el("div", "flex items-center gap-2", icon("clock", "h-4 w-4"), clockText),
-		),
-		body,
 	);
+	// Their widget frame drags by this attribute, so ours drags it too.
+	header.dataset.widgetDragHandle = "true";
+	const body = el("div", "flex min-h-0 flex-1 flex-col", loading());
+	v.el.replaceChildren(header, body);
 
 	try {
 		await ctx.loadRange(date, addDays(date, 1));
@@ -337,34 +381,22 @@ async function render(date: Date) {
 	if (seq !== v.seq || view !== v || !ctx) return;
 
 	const items = buildDay(ctx, date);
-	const scheduled = items.filter((i) => i.type !== "due").length;
-	const count = (name: keyof typeof ICONS, n: number, label: string) => {
-		const c = el(
-			"div",
-			"flex items-center gap-1 cursor-pointer",
-			icon(name, "h-3 w-3 text-theme-1"),
-			el("span", "text-xs text-theme-1", String(n)),
-		);
-		c.title = label;
-		return c;
-	};
-	counts.replaceChildren(
-		count("clock", scheduled, "Events"),
-		count("alert", items.length - scheduled, "Planner"),
-	);
-
 	if (!items.length) {
-		body.className =
-			"flex flex-col items-center justify-center py-8 text-theme-1";
-		body.replaceChildren(
-			icon("calendar", "h-8 w-8 mb-2 opacity-50"),
-			el("p", "text-sm", "No events or tasks scheduled for this day"),
-		);
+		body.replaceChildren(empty());
 		return;
 	}
-	body.className = "";
 	body.replaceChildren();
-	v.list = ctx.renderList(body, items);
+	v.list = ctx.renderList(body, {
+		items,
+		now: new Date(),
+		isToday: false,
+		dayLabel: date.toLocaleDateString("en-US", {
+			weekday: "long",
+			month: "long",
+			day: "numeric",
+		}),
+		formatTime: timeFormatter(ctx.timeFormat),
+	});
 }
 
 onFeature<{ feature: string; ctx: Ctx }>("agenda_context", (d) => {
