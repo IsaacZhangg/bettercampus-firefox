@@ -1,6 +1,6 @@
 {
   "id": "cndibmoanboadcifjkjbdpjgfedanolh",
-  "version": "10.0.0",
+  "version": "10.1.1",
   "reviewed": {
     "manifest": [
       "action",
@@ -20,6 +20,7 @@
     "permissions": [
       "storage",
       "tabs",
+      "scripting",
       "<all_urls>"
     ],
     "contentScripts": [
@@ -28,6 +29,7 @@
       "content-scripts/viewer.js"
     ],
     "hosts": [
+      "addons.mozilla.org",
       "api.bettercampus.com",
       "app.bettercampus.com",
       "assets.bettercampus.com",
@@ -58,10 +60,12 @@
       "outlook.office365.com",
       "parade.com",
       "placeholder.local",
+      "quizlet.com",
       "radix-ui.com",
       "react.dev",
       "ssl.gstatic.com",
       "tailwindcss.com",
+      "tally.so",
       "tasks.google.com",
       "tgsubtjsssttyptpovop.supabase.co",
       "tinyurl.com",

@@ -109,14 +109,17 @@ if (moved.length) {
 
 // Content scripts that only serve the removed cloud/Pro features: calendar
 // sync, Stripe checkout, the bridge that hands ext.bettercampus.com the
-// extension's settings, IndexedDB and Canvas tab, and the one that relays
-// app.bettercampus.com's sign-in, sign-out and calendar connection.
+// extension's settings, IndexedDB and Canvas tab, the one that relays
+// app.bettercampus.com's sign-in, sign-out and calendar connection, and
+// Quizlet's "import to BetterCampus" button (opens the cloud app:materials).
 const unused = [
 	"content-scripts/googlecalendar.js",
 	"content-scripts/outlookcalendar.js",
 	"content-scripts/stripe.js",
 	"content-scripts/extension-bridge.js",
 	"content-scripts/app-bridge.js",
+	"content-scripts/quizlet.js",
+	"content-scripts/quizlet.css",
 ];
 manifest.content_scripts = manifest.content_scripts.filter(
 	(cs: { js: string[] }) => !cs.js.some((js) => unused.includes(js)),
@@ -134,6 +137,8 @@ unreviewed(
 // Through 9.8.15 upstream ran all.js in every frame, only to add a font and
 // an anti-flicker style there, and this port did those two jobs with a small
 // subframe.js instead (see git history). 9.9.1 runs it in the top frame only.
+// Since 10.1.1 all.js is a small loader: it asks the background to inject the
+// app, content-scripts/content-app.js, with scripting.executeScript.
 if (
 	manifest.content_scripts.some(
 		(cs: { js: string[]; all_frames?: boolean }) =>
@@ -346,17 +351,202 @@ const MINIFY: MinifyOptions = {
 const MAX_JS_BYTES = 5 * 1024 * 1024;
 const kib = (n: number) => `${(n / 1024).toFixed(0)} KiB`;
 
-for (const file of new Bun.Glob("**/*.js").scanSync(outDir)) {
+// Since 10.1.1 the app is content-app.js, which the background injects with
+// scripting.executeScript (and registers for custom domains), and it is
+// 5.7 MiB even after the passes above. It ships as two files instead, which
+// the background loads in order (patches.json, group split) into the same
+// content-script global. splitBundle unwraps its `var NAME=function(){…}()`
+// so its top-level names become globals of that content-script world, and
+// cuts the statements in two. Part one gets every function declaration and
+// declares every var up front, as hoisting did in the single function.
+const SPLIT: Record<string, string> = {
+	"content-scripts/content-app.js": "content-scripts/content-app-2.js",
+};
+
+// Names that ESTree patterns bind: `a`, `{a,b:[c]}`, `...d`, `e=1`.
+function patternNames(n: AnyNode, out: Set<string>) {
+	if (n.type === "Identifier") out.add(n.name);
+	else if (n.type === "ObjectPattern") {
+		for (const p of n.properties)
+			patternNames(p.type === "RestElement" ? p.argument : p.value, out);
+	} else if (n.type === "ArrayPattern") {
+		for (const e of n.elements) if (e) patternNames(e, out);
+	} else if (n.type === "RestElement") patternNames(n.argument, out);
+	else if (n.type === "AssignmentPattern") patternNames(n.left, out);
+	else throw new Error(`unexpected binding ${n.type}`);
+}
+
+// `var` names declared in a function body, outside nested functions.
+function varNames(nodes: AnyNode[]) {
+	const out = new Set<string>();
+	const stack: unknown[] = [...nodes];
+	while (stack.length) {
+		const node = stack.pop();
+		if (Array.isArray(node)) {
+			stack.push(...node);
+			continue;
+		}
+		if (!node || typeof node !== "object") continue;
+		const n = node as AnyNode;
+		if (/Function|Class/.test(n.type)) continue;
+		if (n.type === "VariableDeclaration" && n.kind === "var")
+			for (const d of n.declarations) patternNames(d.id, out);
+		for (const value of Object.values(n))
+			if (value && typeof value === "object") stack.push(value);
+	}
+	return out;
+}
+
+// An identifier that names a variable: not a property, key or label.
+const isReference = (n: AnyNode, parent: AnyNode, key: string) =>
+	n.type === "Identifier" &&
+	!(
+		key === "property" &&
+		parent.type === "MemberExpression" &&
+		!parent.computed
+	) &&
+	!(
+		key === "key" &&
+		/Property|MethodDefinition/.test(parent.type) &&
+		!parent.computed
+	) &&
+	key !== "label" &&
+	parent.type !== "MetaProperty";
+
+function splitBundle(code: string, file: string) {
+	const ast = parse(code, {
+		ecmaVersion: "latest",
+		sourceType: "script",
+	}) as unknown as AnyNode;
+	const decl = ast.body[0];
+	const wrapper = decl?.declarations?.[0];
+	const fn = wrapper?.init?.callee;
+	const body: AnyNode[] = fn?.body?.body ?? [];
+	const last = body.at(-1);
+	if (
+		ast.body.length !== 1 ||
+		decl.type !== "VariableDeclaration" ||
+		decl.declarations.length !== 1 ||
+		wrapper.id.type !== "Identifier" ||
+		wrapper.init.type !== "CallExpression" ||
+		wrapper.init.arguments.length ||
+		fn.type !== "FunctionExpression" ||
+		fn.params.length ||
+		fn.async ||
+		fn.generator ||
+		body[0]?.directive ||
+		last?.type !== "ReturnStatement" ||
+		!last.argument
+	)
+		throw new Error(`${file}: expected var NAME=function(){…;return X}()`);
+	const statements = body.slice(0, -1);
+	const blockScoped = statements.find(
+		(s) =>
+			s.type === "ClassDeclaration" ||
+			(s.type === "VariableDeclaration" && s.kind !== "var"),
+	);
+	if (blockScoped)
+		throw new Error(`${file}: top-level ${blockScoped.type} can't be split`);
+	// The wrapper is sloppy-mode and called plainly, so its `this` is the global
+	// object, as at a script's top level. Its `arguments` would be lost.
+	const stack: [unknown, AnyNode | undefined, string][] = [
+		[statements, undefined, ""],
+	];
+	while (stack.length) {
+		const [node, parent, key] = stack.pop() as [unknown, AnyNode, string];
+		if (Array.isArray(node)) {
+			for (const child of node) stack.push([child, parent, key]);
+			continue;
+		}
+		if (!node || typeof node !== "object") continue;
+		const n = node as AnyNode;
+		if (n.type === "FunctionDeclaration" || n.type === "FunctionExpression")
+			continue;
+		if (n.name === "arguments" && isReference(n, parent, key))
+			throw new Error(`${file}: the wrapper's own arguments can't be split`);
+		for (const [k, value] of Object.entries(n))
+			if (value && typeof value === "object") stack.push([value, n, k]);
+	}
+
+	const text = (s: AnyNode) => code.slice(s.start, s.end);
+	const functions = statements.filter((s) => s.type === "FunctionDeclaration");
+	const rest = statements.filter((s) => s.type !== "FunctionDeclaration");
+	const vars = varNames(rest);
+	const globals = new Set([
+		wrapper.id.name,
+		...vars,
+		...functions.map((f) => f.id.name),
+	]);
+	const one = [
+		...(vars.size ? [`var ${[...vars].join(",")};`] : []),
+		...functions.map(text),
+	];
+	let size = one.reduce((n, s) => n + s.length, 0);
+	let cut = 0;
+	while (cut < rest.length && size < code.length / 2)
+		size += text(rest[cut++]).length;
+	one.push(...rest.slice(0, cut).map(text));
+	const two = rest.slice(cut).map(text);
+	two.push(`var ${wrapper.id.name}=${text(last.argument)};`);
+	return { parts: [one.join(";\n"), two.join(";\n")], globals };
+}
+
+// Every name a script reads but never declares. The bundles are minified, and
+// minifiers don't name a local after a global the same file reads, so these
+// are exactly the globals it uses.
+function freeNames(code: string) {
+	const ast = parse(code, { ecmaVersion: "latest", sourceType: "script" });
+	const bound = new Set<string>();
+	const used = new Set<string>();
+	const stack: [unknown, AnyNode | undefined, string][] = [
+		[ast, undefined, ""],
+	];
+	while (stack.length) {
+		const [node, parent, key] = stack.pop() as [unknown, AnyNode, string];
+		if (Array.isArray(node)) {
+			for (const child of node) stack.push([child, parent, key]);
+			continue;
+		}
+		if (!node || typeof node !== "object") continue;
+		const n = node as AnyNode;
+		if (n.type === "VariableDeclarator") patternNames(n.id, bound);
+		else if (/Function/.test(n.type)) {
+			if (n.id) bound.add(n.id.name);
+			for (const p of n.params) patternNames(p, bound);
+		} else if (/Class/.test(n.type) && n.id) bound.add(n.id.name);
+		else if (n.type === "CatchClause" && n.param) patternNames(n.param, bound);
+		else if (isReference(n, parent, key)) used.add(n.name);
+		for (const [k, value] of Object.entries(n))
+			if (value && typeof value === "object") stack.push([value, n, k]);
+	}
+	return [...used].filter((name) => !bound.has(name));
+}
+
+const splitGlobals = new Map<string, Set<string>>();
+for (const file of [...new Bun.Glob("**/*.js").scanSync(outDir)]) {
 	const path = resolve(outDir, file);
 	const src = await Bun.file(path).text();
 	const { code } = await minify(stripProfiler(src, file), MINIFY);
 	if (!code) throw new Error(`${file}: minifier returned nothing`);
-	parse(code, { ecmaVersion: "latest", sourceType: "script" });
-	const size = Buffer.byteLength(code);
-	if (size >= MAX_JS_BYTES)
-		throw new Error(`${file} is ${kib(size)}, over AMO's 5 MiB parse limit`);
-	await Bun.write(path, code);
-	console.log(`  ${file}: ${kib(Buffer.byteLength(src))} → ${kib(size)}`);
+	const second = SPLIT[file];
+	const outputs: [string, string][] = [[file, code]];
+	if (second) {
+		const { parts, globals } = splitBundle(code, file);
+		outputs.splice(0, 1, [file, parts[0]], [second, parts[1]]);
+		splitGlobals.set(file, globals);
+	}
+	const sizes = [];
+	for (const [name, out] of outputs) {
+		parse(out, { ecmaVersion: "latest", sourceType: "script" });
+		const size = Buffer.byteLength(out);
+		if (size >= MAX_JS_BYTES)
+			throw new Error(`${name} is ${kib(size)}, over AMO's 5 MiB parse limit`);
+		await Bun.write(resolve(outDir, name), out);
+		sizes.push(kib(size));
+	}
+	console.log(
+		`  ${file}: ${kib(Buffer.byteLength(src))} → ${sizes.join(" + ")}${second ? ` (split into ${basename(second)})` : ""}`,
+	);
 }
 
 delete manifest.update_url;
@@ -375,7 +565,8 @@ if (build) {
 manifest.background = { scripts: [manifest.background.service_worker] };
 
 // Our own scripts (src/): a content script, in the same isolated world as
-// all.js, and the options page's settings export/import.
+// all.js and the content-app.js it injects, and the options page's settings
+// export/import.
 for (const [entry, file] of [
 	["src/bcx/main.ts", "content-scripts/bcx.js"],
 	["src/options/options.ts", "options/options.js"],
@@ -395,8 +586,45 @@ await Bun.write(
 );
 manifest.options_ui = { page: "options/options.html", open_in_tab: true };
 
-// all.js runs in the top frame only, followed by bcx.js, whose functions its
-// patched controls call through globalThis.__bcx.
+// A split bundle's top-level names are globals of the content-script world, so
+// none may be a global another content script reads, or one Firefox defines
+// there for content scripts.
+const SANDBOX_GLOBALS = [
+	"browser",
+	"chrome",
+	"window",
+	"document",
+	"globalThis",
+	"self",
+	"top",
+	"content",
+	"exportFunction",
+	"cloneInto",
+	"createObjectIn",
+	"XPCNativeWrapper",
+	"dump",
+	"console",
+];
+for (const [file, globals] of splitGlobals) {
+	const parts = [file, SPLIT[file]];
+	const readers: [string, string[]][] = [["Firefox", SANDBOX_GLOBALS]];
+	for (const other of new Bun.Glob("content-scripts/**/*.js").scanSync(outDir))
+		if (!parts.includes(other))
+			readers.push([
+				other,
+				freeNames(await Bun.file(resolve(outDir, other)).text()),
+			]);
+	for (const [reader, names] of readers) {
+		const clash = names.filter((name) => globals.has(name));
+		if (clash.length)
+			throw new Error(
+				`${file} declares ${clash.join(", ")}, which ${reader} reads as a global`,
+			);
+	}
+}
+
+// all.js runs in the top frame only, followed by bcx.js, whose functions the
+// patched controls in content-app.js call through globalThis.__bcx.
 manifest.content_scripts
 	.find((cs: { js: string[] }) => cs.js.includes("content-scripts/all.js"))
 	.js.push("content-scripts/bcx.js");

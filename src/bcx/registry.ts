@@ -19,7 +19,8 @@ export function onFeature<T extends FeatureDetail>(
 	handlers.set(feature, handler);
 }
 
-// The content-script global is shared with all.js but invisible to the page,
+// The content-script global is shared with all.js and the content-app.js it
+// injects, but invisible to the page,
 // so pages can't call this the way they could dispatch a window event.
 globalThis.__bcx = (detail) => {
 	const handler = handlers.get(detail?.feature);
